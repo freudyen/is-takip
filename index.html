@@ -610,6 +610,147 @@
   @media (prefers-reduced-motion: reduce){
     .flash{animation:none;box-shadow:0 0 0 3px var(--accent)}
   }
+  /* ===== Yeni düzen: yan menü (≥1000px), alt menü (<1000px) ===== */
+  #tabs,#projectForm,.hint{display:none!important}
+  .wrap{padding-top:16px}
+  .wrap > header{display:none}
+  .side > *{flex:none}
+  .addmain{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
+  .addmain kbd{background:transparent;color:inherit;border-color:currentColor;opacity:.7}
+  .snav .snavbtn .dot,.topbar .dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ok{background:var(--ok)!important} .dot.warn{background:var(--warn)!important} .dot.err{background:var(--danger)!important}
+  @media (min-width:1000px){
+    .shell{display:grid;grid-template-columns:224px minmax(0,1000px);gap:26px;justify-content:center;align-items:start;padding:0 18px}
+    .shell > .wrap{max-width:none;margin:0;padding:22px 0 64px;min-width:0}
+    #sideLeft{display:flex;flex-direction:column;gap:12px;position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:22px 2px}
+    .topbar,.botnav{display:none!important}
+  }
+  @media (min-width:1500px){
+    .shell{grid-template-columns:230px minmax(0,1080px) 280px;gap:26px}
+    #sideRight{padding-top:22px}
+  }
+  .topbar{display:flex;align-items:center;gap:4px;margin:-4px 0 12px}
+  .topbar .ttl{flex:1;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .topbar button{position:relative;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border:0;background:none;color:var(--muted)}
+  .topbar .i{width:20px;height:20px}
+  .bdg{position:absolute;top:3px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--danger);color:var(--card);font-size:11px;font-weight:700;line-height:17px;text-align:center}
+  .bdg:empty{display:none}
+  .botnav{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;background:var(--card);border-top:1px solid var(--line);padding:3px 4px calc(3px + env(safe-area-inset-bottom))}
+  .botnav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px;padding:6px 0 4px;border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:600}
+  .botnav button.on{color:var(--accent)}
+  .botnav .i{width:21px;height:21px}
+  .botnav .bdg{right:calc(50% - 21px)}
+  .fab{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:89;display:flex;align-items:center;gap:6px;padding:13px 18px;border-radius:26px;box-shadow:var(--shadow)}
+  @media (min-width:1000px){.fab{display:none}}
+  @media (max-width:999px){
+    .wrap{padding:12px 14px 150px}
+    .toasts{bottom:calc(134px + env(safe-area-inset-bottom))}
+    input,select,textarea{font-size:16px!important}
+    .dtpick input.tm[type=text]{flex-basis:78px;width:78px}
+  }
+  .syncbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:9px 12px;border-radius:10px;background:var(--warn-bg);font-size:13.5px}
+  .syncbar .status{flex:1 1 240px}
+
+  /* sayfa başlığı ve kartlar */
+  .vh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 14px}
+  .vh h1{font-size:22px;letter-spacing:-.01em}
+  .vh .stats b{color:var(--danger);font-weight:600}
+  .vh .sp{flex:1}
+  .panel{padding:14px 16px;margin-bottom:16px}
+  .panel h2,.ph h2{font-size:15px;text-transform:none;letter-spacing:0;color:var(--text);margin:0}
+  .ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .ph .count{margin-right:auto;background:none;padding:0}
+  .gl{margin:14px 0 2px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .gl:first-child{margin-top:0}
+  .gl.over{color:var(--danger)}
+  .tdgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+  @media (max-width:1180px){.tdgrid{grid-template-columns:minmax(0,1fr)} .tdgrid > div + div{margin-top:-16px}}
+  .where{display:block;min-height:0;margin-top:1px;padding:0;border:0;background:none;text-align:left;font-size:12px;color:var(--muted)}
+  .where:hover{color:var(--accent);text-decoration:underline}
+  .alrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:7px 0;border-top:1px solid var(--line2)}
+  .alrow:first-child{border-top:0}
+  .alrow .when{flex:0 0 auto;min-width:112px;font-size:13px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+  .alrow.isdue .when{color:var(--danger)}
+  .alrow .txt{flex:1 1 150px;min-width:0;white-space:pre-wrap;word-break:break-word}
+  .alrow > form{flex:1 0 100%}
+  .wkrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line2)}
+  .wkrow:first-child{border-top:0}
+  .wkrow .wtxt{flex:1;min-width:0;word-break:break-word}
+  .wkrow.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+  .panel .add{margin-top:8px}
+  .panel .add input{background:var(--sub);border-color:transparent}
+  .panel .add input:focus{background:var(--card)}
+  .qchips{display:flex;flex-wrap:wrap;gap:6px}
+  .qchips button{min-height:30px;padding:4px 10px;border-radius:15px;font-size:12.5px}
+  .aform .qchips{flex:1 0 100%}
+
+  /* proje aç/kapa */
+  .proj-h .tog .i{transform:none}
+  .proj.open .proj-h .tog .i{transform:rotate(90deg)}
+  .proj.fold{margin:0;padding:12px 4px;border-bottom:1px solid var(--line)}
+  .proj.fold.open{padding-bottom:26px}
+  .proj.fold .ptitle{font-size:16.5px;cursor:pointer}
+  .proj.fold .pmeta{margin:2px 0 0 46px}
+  .proj.fold.open .pmeta{margin-bottom:10px}
+  .proj.fold:not(.open) > .bar{display:none}
+
+  /* not defteri */
+  .nblist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:start}
+  .nbcard{min-width:0}
+  .nbcard.edit{grid-column:1/-1}
+  .nbbody.clamp{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+  .nbmore{min-height:0;margin-top:4px;padding:2px 0;border:0;background:none;color:var(--accent);font-size:13px;font-weight:600}
+  .nbopen{width:100%;text-align:left;color:var(--muted);background:var(--card);padding:12px 14px;margin-bottom:16px}
+  .nbfind{flex:0 1 260px;padding:7px 11px!important}
+
+  /* ayarlar */
+  .setrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line2)}
+  .setrow .d{flex:1 1 280px}
+  .setrow .d b{display:block;font-weight:600}
+  .setrow .d span{font-size:13px;color:var(--muted)}
+  .setrow input[type=time]{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+  .setrow input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+  #tab-settings .savebar{border:0;padding:4px 0 2px;margin:0;background:none}
+  #tab-settings .savebar .status{flex:1 0 100%}
+  .nstat{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-bottom:14px;font-size:13px;color:var(--muted)}
+  .nstat span{display:inline-flex;align-items:center;gap:7px}
+  .nstat .dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+
+  /* pencereler */
+  dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);padding:16px 18px;width:min(540px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;box-shadow:var(--shadow)}
+  dialog::backdrop{background:rgba(12,16,26,.45)}
+  .dh{display:flex;align-items:center;margin-bottom:10px}
+  .dh h2{flex:1;margin:0;font-size:17px;text-transform:none;letter-spacing:0;color:var(--text)}
+  .kinds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .kinds button{padding:6px 11px;font-size:13.5px}
+  .kinds button[aria-pressed="true"]{background:var(--accent-weak);border-color:var(--accent);color:var(--accent);font-weight:600}
+  .df{display:grid;gap:12px}
+  .df .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .df .mfield > input,.df .mfield > select,.df .mfield > textarea{width:100%}
+  .df .end{display:flex;justify-content:flex-end;gap:8px}
+  .df .err{color:var(--danger);font-size:13px}
+  .df .err:empty{display:none}
+  .mgridnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .mgridnav button{display:flex;align-items:center;gap:10px;padding:12px;text-align:left;font-weight:600}
+  .toast form{display:flex;gap:6px;flex:1 1 170px}
+  .toast form input{flex:1;min-width:0;width:100px;padding:6px 9px}
+  .toast{flex-wrap:wrap}
+  .toast .ttxt{flex:1 1 120px}
+  @media print{ .topbar,.botnav,.fab,dialog,.syncbar{display:none!important} }
+  /* son rötuşlar */
+  .alrow{flex-wrap:nowrap}
+  .alrow > *{flex:none}
+  .alrow:has(form){flex-wrap:wrap}
+  @media (max-width:999px){ .alrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:0 8px} .alrow .when{grid-column:1/2;grid-row:1} .alrow .txt{grid-column:1/2;grid-row:2} .alrow > :not(.when):not(.txt):not(form){grid-row:1/3} .alrow > form{grid-column:1/-1;grid-row:1} }
+  #dayView .alrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:0 8px}
+  #dayView .alrow .when{grid-column:1/2;grid-row:1} #dayView .alrow .txt{grid-column:1/2;grid-row:2} #dayView .alrow > :not(.when):not(.txt){grid-row:1/3}
+  @media (max-width:999px){
+    #tab-alarm .vh,#tab-dash .vh,#tab-settings .vh,#tab-notebook .vh h1{display:none}
+    .nbfind{flex:1 1 180px}
+    .fab{padding:0;width:54px;height:54px;justify-content:center;font-size:0;gap:0}
+    .fab .i{width:24px;height:24px}
+  }
+  #sideProjAdd:empty{display:none}
 </style>
 </head>
 <body>
@@ -632,11 +773,14 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></symbol>
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </svg>
 <div class="shell">
 <aside class="side" id="sideLeft" aria-label="Gezinme ve kayıt durumu">
   <div class="sbrand"><span class="logo"><svg class="i"><use href="#i-check"/></svg></span>İş Takip</div>
+  <button type="button" class="primary addmain" id="sideAdd" title="Yeni kayıt ekle ( N )"><svg class="i s"><use href="#i-plus"/></svg>Ekle <kbd>N</kbd></button>
   <button type="button" class="ssearch" id="sideSearch" title="Ara ( / tuşu )"><svg class="i"><use href="#i-search"/></svg><span>Ara</span><kbd>/</kbd></button>
   <nav class="snav" id="sideNav" aria-label="Bölümler"></nav>
   <div class="snavh"><span>Projeler</span><button type="button" id="sideAddProj" title="Yeni proje" aria-label="Yeni proje"><svg class="i s"><use href="#i-plus"/></svg></button></div>
@@ -646,7 +790,15 @@
   <button type="button" id="themeBtn2" class="small sthemebtn" title="Görünüm: otomatik / açık / koyu">🌓 Otomatik</button>
 </aside>
 <div class="wrap">
+  <div class="topbar" id="topbar">
+    <span class="ttl" id="topTitle">Bugün</span>
+    <button type="button" id="topSync" aria-label="Kayıt durumu"><span class="dot"></span></button>
+    <button type="button" id="topBell" aria-label="Hatırlatıcılar"><svg class="i"><use href="#i-bell"/></svg><span class="bdg" id="bellBadge"></span></button>
+    <button type="button" id="topSearch" aria-label="Ara"><svg class="i"><use href="#i-search"/></svg></button>
+  </div>
   <div class="alarmbar" id="alarmBar"></div>
+  <div class="fixbar" id="noticeBar" hidden></div>
+  <div class="syncbar" id="syncBar" hidden></div>
   <div aria-live="assertive" class="srdesc" id="srLive"></div>
   <header>
     <h1>📋 İş Takip</h1>
@@ -656,23 +808,23 @@
     </div>
   </header>
 
-  <div class="fixbar" id="noticeBar" hidden></div>
-  <div class="savebar" id="savebar"></div>
 
   <input type="file" id="importFileInput" accept=".json,application/json" style="display:none">
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Bölümler">
-    <button type="button" role="tab" id="tabbtn-tasks" aria-controls="tab-tasks" data-tab="tasks" aria-selected="true">📋 İşler</button>
+    <button type="button" role="tab" id="tabbtn-today" aria-controls="tab-today" data-tab="today" aria-selected="false">Bugün</button>
+    <button type="button" role="tab" id="tabbtn-tasks" aria-controls="tab-tasks" data-tab="tasks" aria-selected="false">📋 İşler</button>
     <button type="button" role="tab" id="tabbtn-cal" aria-controls="tab-cal" data-tab="cal" aria-selected="false">📅 Takvim</button>
     <button type="button" role="tab" id="tabbtn-dash" aria-controls="tab-dash" data-tab="dash" aria-selected="false">📊 Dashboard</button>
     <button type="button" role="tab" id="tabbtn-alarm" aria-controls="tab-alarm" data-tab="alarm" aria-selected="false">⏰ Hatırlatıcı</button>
     <button type="button" role="tab" id="tabbtn-notebook" aria-controls="tab-notebook" data-tab="notebook" aria-selected="false">📓 Not Defteri</button>
     <button type="button" role="tab" id="tabbtn-archive" aria-controls="tab-archive" data-tab="archive" aria-selected="false">🗄 Arşiv</button>
     <button type="button" role="tab" id="tabbtn-search" aria-controls="tab-search" data-tab="search" aria-selected="false" title="Ara ( / tuşu )">🔍 Ara</button>
+    <button type="button" role="tab" id="tabbtn-settings" aria-controls="tab-settings" data-tab="settings" aria-selected="false">Ayarlar</button>
   </nav>
 
-  <div id="tab-tasks" role="tabpanel" aria-labelledby="tabbtn-tasks" tabindex="-1">
-    <div id="agendaBox"></div>
+  <div id="tab-today" role="tabpanel" aria-labelledby="tabbtn-today" tabindex="-1"><div id="dayView"></div></div>
+  <div id="tab-tasks" role="tabpanel" aria-labelledby="tabbtn-tasks" tabindex="-1" hidden>
     <form class="newproject" id="projectForm">
       <input type="text" id="projectInput" placeholder="Yeni proje adı (örn. Web Sitesi Yenileme)" maxlength="80" autocomplete="off" aria-label="Yeni proje adı">
       <button class="primary" type="submit">Proje Ekle</button>
@@ -692,11 +844,20 @@
     <div id="searchView"></div>
   </div>
 
+  <div id="tab-settings" role="tabpanel" aria-labelledby="tabbtn-settings" tabindex="-1" hidden>
+    <div class="vh"><h1>Ayarlar</h1></div>
+    <section class="panel"><h2>Kayıt ve yedek</h2><div class="savebar" id="savebar"></div></section>
+    <div id="settingsView"></div>
+  </div>
+
   <p class="hint">Veriler bağımsız bir <code>.json</code> dosyasında saklanır; bu cihazda ayrıca otomatik bir yerel kopya tutulur.</p>
   <div id="printSheet" class="psheet" aria-hidden="true"></div>
 </div>
 <aside class="side" id="sideRight" aria-label="Bugün"><div id="todayView" class="tdcol"></div></aside>
 </div>
+<button type="button" class="fab primary" id="fab" aria-label="Ekle"><svg class="i s"><use href="#i-plus"/></svg>Ekle</button>
+<nav class="botnav" id="botNav" aria-label="Alt menü"></nav>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
 <div class="toasts" id="toasts"></div>
 <script>
 /* qrcode-generator 1.4.4, Kazuhiko Arase, MIT */
@@ -3179,9 +3340,10 @@ function toast(msg, opts){
     node.appendChild(el('button', { type:'button', class:'small primary', text: opts.actionLabel || 'Geri al',
       onclick:function(){ close(); opts.action(); } }));
   }
+  if(opts.extra) node.appendChild(opts.extra(close));
   node.appendChild(el('button', { type:'button', class:'small', text:'✕', 'aria-label':'Kapat', onclick: close }));
   box.appendChild(node);
-  var t = setTimeout(close, life);
+  var t = setTimeout(function chk(){ if(node.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') setTimeout(chk, 4000); else close(); }, life);
   toastTimers.push(t);
   if(toastTimers.length > 20) clearTimeout(toastTimers.shift());
   return close;
@@ -4030,6 +4192,13 @@ function driveIntegrate(txt, meta){
   var mIds = anc ? null : idSet(merged);
   var dropped = anc ? 0 : countIds(state).filter(function(id){ return !mIds[id]; }).length;
 
+  if(mjson !== ljson){
+    if(busyTyping()){                    /* kullanıcı yazarken ekranı değiştirme; sürümü de alınmış sayma, birazdan yeniden dene */
+      clearTimeout(drive.timer); drive.timer = setTimeout(driveSync, 5000);
+      return Promise.resolve();
+    }
+    applyState(merged);                  /* önce veriye kat, sonra ata olarak kaydet */
+  }
   return histAdd(rid, meta.headRevisionId, rjson).then(function(){
     if(mjson === ljson){                 /* Drive'dakilerin hepsi zaten burada */
       if(mjson === rjson) return afterSynced(rjson);
@@ -4039,11 +4208,6 @@ function driveIntegrate(txt, meta){
         toast(ctx.conflicts + ' yerde aynı bilgi diğer cihazda da değiştirilmişti; bu cihazdaki daha yeni olduğu için o alındı (Drive\'daki önceki hal Yedekler klasöründe).', { ms:12000 });
       });
     }
-    if(editKey){                       /* kullanıcı bir satırı düzenlerken ekranı değiştirme */
-      clearTimeout(drive.timer); drive.timer = setTimeout(driveSync, 5000);
-      return;
-    }
-    applyState(merged);
     if(dropped){
       toast('Bu cihazdaki eski kopya Drive\'dakiyle eşitlendi. Drive\'da artık bulunmayan ' + dropped + ' eski kayıt (başka cihazda silinmiş ya da onaylanmış) geri getirilmedi.',
         { ms:15000, actionLabel:'↩ Bu cihazdakini kullan', action:function(){ state = normalize(JSON.parse(ljson)); changed(); render(); } });
@@ -4225,16 +4389,19 @@ function gcalQueue(){
 }
 function gcalSync(){
   if(gcal.busy || !drive.on || driveDirty()) return Promise.resolve();
-  var sig = gcalSig(), was = gcal.err; gcal.busy = true; gcal.lastTry = Date.now();
+  var sig = gcalSig(); gcal.busy = true; gcal.lastTry = Date.now();
   return driveCall('takvim').then(function(j){ gcal.sig = sig; gcal.n = j.n; gcal.err = ''; }).catch(function(e){ if(e.name !== 'TypeError') gcal.err = errMsg(e); }).then(function(){
     gcal.busy = false;
-    if(tab === 'alarm' && !editKey && (was !== gcal.err || true)){ var b = document.getElementById('gcalBox'); if(b) b.parentNode.replaceChild(gcalBox(), b); }
+    var b = document.getElementById('gcalBox'); if(b && !b.contains(document.activeElement)) b.parentNode.replaceChild(gcalBox(), b);
+    var ns = document.getElementById('nstat'); if(ns) ns.parentNode.replaceChild(notifyStatus(), ns);
     gcalQueue();
   });
 }
-/* Hatırlatıcı sekmesindeki ayar kutusu */
+/* Ayarlar › Bildirimler */
+function setRow(title, desc, ctl){ return el('div', { class:'setrow' }, [ el('div', { class:'d' }, [ el('b', { text:title }), el('span', { text:desc }) ]) ].concat(ctl || [])); }
 function gcalBox(){
-  var on = gcalOn(), c = el('input', { type:'checkbox', id:'gcalChk' }), s = el('input', { type:'checkbox', id:'sumChk' }), t = el('input', { type:'time', 'aria-label':'Özet saati', style:'padding:4px 8px' });
+  var on = gcalOn(), perm = notifyOK() ? Notification.permission : 'none';
+  var c = el('input', { type:'checkbox', id:'gcalChk', 'aria-label':'Uygulama kapalıyken bildirim' }), s = el('input', { type:'checkbox', id:'sumChk', 'aria-label':'Sabah özeti' }), t = el('input', { type:'time', 'aria-label':'Özet saati' });
   c.checked = on; s.checked = summaryOn(); t.value = summaryTime();
   c.addEventListener('change', function(){
     if(!c.checked && !confirm('Takvim bildirimleri kapatılsın mı?\n\nUygulamanın takvime eklediği etkinlikler silinir; hatırlatıcılar uygulamada kalır.')){ c.checked = true; return; }
@@ -4243,15 +4410,19 @@ function gcalBox(){
   s.addEventListener('change', function(){ settings().summary = s.checked; gcal.err = ''; commit(); });
   t.addEventListener('change', function(){ if(t.value){ settings().summaryTime = t.value; gcal.err = ''; changed(); } });
   var msg = !drive.on ? 'Drive bağlantısı kurulunca kendiliğinden çalışır.' : !on ? 'Kapalı: hatırlatıcılar yalnızca uygulama açıkken uyarır.'
-    : gcal.err ? '⚠ Takvime yazılamadı: ' + gcal.err : 'Hatırlatıcılar Google Takvim\'inize yazılıyor; bildirimi telefonunuzdaki Takvim uygulaması verir.' + (gcal.n !== null ? ' (' + gcal.n + ' etkinlik)' : '');
-  return el('div', { class:'notebar', id:'gcalBox' }, [
-    el('label', { for:'gcalChk', style:'display:flex;gap:7px;align-items:center;cursor:pointer' }, [ c, el('span', { text:'Uygulama kapalıyken de bildir' }) ]),
-    el('span', { class:'nsub', text:msg }),
-    drive.on && on ? el('button', { type:'button', class:'small', text:'2 dakikalık deneme kur', onclick:function(){
-      addAlarm('Deneme bildirimi', Math.ceil((Date.now() + 120000) / 60000) * 60000);
-      toast('Kuruldu. "Drive ile eşit" yazdıktan birkaç saniye sonra uygulamayı kapatıp telefonunuza gelecek bildirimi bekleyin.', { ms:12000 });
-    } }) : null,
-    on ? el('label', { for:'sumChk', style:'display:flex;gap:7px;align-items:center;cursor:pointer;flex:1 0 100%' }, [ s, el('span', { text:'Sabah özeti (bugünkü, geciken işler ve hatırlatıcılar)' }), t ]) : null
+    : gcal.err ? '⚠ Takvime yazılamadı: ' + gcal.err : 'Hatırlatıcılar Google Takvim\'inize yazılır; bildirimi telefonunuzdaki Takvim uygulaması verir.' + (gcal.n !== null ? ' (' + gcal.n + ' etkinlik)' : '');
+  return el('section', { class:'panel', id:'gcalBox' }, [ el('h2', { text:'Bildirimler' }),
+    setRow('Uygulama kapalıyken', msg, [
+      drive.on && on && gcal.err ? el('button', { type:'button', class:'small', text:'Yeniden dene', onclick:function(){ gcal.sig = ''; gcalSync(); } }) : null,
+      drive.on && on ? el('button', { type:'button', class:'small', text:'2 dakikalık deneme kur', onclick:function(){
+        addAlarm('Deneme bildirimi', Math.ceil((Date.now() + 120000) / 60000) * 60000);
+        toast('Kuruldu. "Drive ile eşit" yazdıktan birkaç saniye sonra uygulamayı kapatıp telefonunuza gelecek bildirimi bekleyin.', { ms:12000 });
+      } }) : null, c ]),
+    setRow('Bu cihazda, uygulama açıkken', perm === 'granted' ? 'Açık. Uygulama arka plandayken bildirim gelir; bildirimden onaylayabilir ya da erteleyebilirsiniz.' : perm === 'denied' ? 'Tarayıcı engellemiş. Adres çubuğundaki site ayarlarından Bildirimler\'e izin verip sayfayı yenileyin.' : perm === 'none' ? 'Bu tarayıcı bildirimi desteklemiyor.' : 'Arka plandayken bildirim göstermek için izin gerekir.',
+      perm === 'default' ? [ el('button', { type:'button', class:'small primary', text:'İzin ver', onclick:function(){
+        try { var r = Notification.requestPermission(function(){ render(); }); if(r && r.then) r.then(function(){ render(); }); } catch(e){ render(); }
+      } }) ] : null),
+    setRow('Sabah özeti', 'Bugünkü ve geciken işlerin, hatırlatıcıların sayısı. Boş günlerde gelmez.', [ t, s ])
   ]);
 }
 
@@ -4263,7 +4434,7 @@ function driveStart(){
 }
 /* İlk bağlantı: iki tarafta da farklı veri varsa yalnızca bu sefer sorulur */
 function driveConnect(){
-  if(!driveFlag()){ drive.setup = true; updateBar(); var fi = document.querySelector('#linkForm input'); if(fi) fi.focus(); return Promise.resolve(); }
+  if(!driveFlag()){ drive.setup = true; if(tab !== 'settings') switchTab('settings'); updateBar(); var fi = document.querySelector('#linkForm input'); if(fi) fi.focus(); return Promise.resolve(); }
   drive.err = ''; drive.connecting = true; updateBar();
   return driveToken(true).then(driveEnsure).then(histLoad).then(function(){
     if(!drive.fileId || drive.hist.length) return driveStart();
@@ -4307,7 +4478,7 @@ function driveChoose(what){
   return p.catch(driveFail).then(function(){ drive.connecting = false; updateBar(); });
 }
 function driveReconnect(){
-  if(drive.loginReason === 'Anahtar geçersiz' || !driveFlag()){ drive.setup = true; updateBar(); return Promise.resolve(); }
+  if(drive.loginReason === 'Anahtar geçersiz' || !driveFlag()){ drive.setup = true; if(tab !== 'settings') switchTab('settings'); updateBar(); return Promise.resolve(); }
   drive.connecting = true; drive.err = ''; updateBar();
   return driveToken(true).then(driveEnsure).then(driveStart)
     .catch(driveFail).then(function(){ drive.connecting = false; updateBar(); });
@@ -4341,10 +4512,10 @@ function driveInit(){
 /* ---------------------------------------------------------- 4. İŞ MANTIĞI */
 
 var editKey = null;           /* tek seferde tek satır düzenlenir */
-var tab = 'tasks', prevTab = 'tasks';
+var tab = 'today', prevTab = 'today';
 var weekKey = '', calYear, calMonth, selDay;
 var tasksFilter = '', dashFilter = '';
-var dashRange = { on:false, from:'', to:'' };
+var dashRange = { on:false, from:'', to:'', k:'all' }, dashCap = 30;
 var remOpen = {}, showArchivedTasks = false, doneShowAll = false;
 var sortMode = lsGet('is-takip-sort') || 'manual';
 
@@ -4484,9 +4655,9 @@ function emptyTrash(){
 /* --- projeler ------------------------------------------------------------ */
 function addProject(title){
   title = str(title).trim(); if(!title) return;
-  tasksFilter = '';
   var p = { id: uid(), title: title, createdAt: Date.now(), tasks: [], reminders: [], archived: null };
   state.projects.push(p);
+  tasksFilter = p.id;
   addOpen['task:' + p.id] = true;            /* yeni projede "iş ekle" alanı açık gelsin */
   commit('task:' + p.id);
   return p;
@@ -4566,13 +4737,29 @@ function addItem(pid, tid, text){
   commit('item:' + tid);
 }
 function editItem(pid, tid, iid, v){ var i = findItem(pid, tid, iid); if(i){ i.text = v; commit(); } }
+var closeDoneToast = null;
 function setDone(pid, tid, iid, done){
   var i = findItem(pid, tid, iid); if(!i) return;
+  var prevStatus = i.status;
   i.done = done; i.doneAt = done ? Date.now() : null;
   if(done) delete i.status;
   var ended = syncItemAlarms(i);
   commit();
-  linkedAlarmToast(ended);
+  if(closeDoneToast){ closeDoneToast(); closeDoneToast = null; }
+  if(!done) return;
+  closeDoneToast = toast('Tamamlandı' + (ended.length ? ', hatırlatıcısı kapatıldı' : ''), { actionLabel:'Geri al', action:function(){
+    var x = findItem(pid, tid, iid); if(!x) return;
+    x.done = false; x.doneAt = null; if(prevStatus) x.status = prevStatus;
+    reviveAlarms(byIds(ended)); commit();
+  }, extra: i.minutes ? null : function(close){
+    var inp = el('input', { type:'text', maxlength:'40', autocomplete:'off', placeholder:'Süre: 90 dk, 1:30', 'aria-label':'Çalışma süresi' });
+    return el('form', { onsubmit:function(e){
+      e.preventDefault();
+      var m = parseDuration(inp.value), x = findItem(pid, tid, iid);
+      if(m === null || m === 'empty' || !x){ inp.select(); return; }
+      x.minutes = m; close(); commit(); toast('Süre kaydedildi: ' + fmtMin(m));
+    } }, [ inp, el('button', { type:'submit', class:'small', text:'Kaydet' }) ]);
+  } });
 }
 function setItemStatus(it, st){
   if(st === 'done'){ if(!it.done){ it.done = true; it.doneAt = Date.now(); } delete it.status; }
@@ -4610,7 +4797,7 @@ function archiveDoneItems(){
   var now = Date.now();
   list.forEach(function(i){ i.archived = now; });
   commit();
-  toast(list.length + ' tamamlanmış madde arşivlendi. Dashboard ve takvim geçmişi korunur.', {
+  toast(list.length + ' tamamlanmış madde arşivlendi. Rapor ve takvim geçmişi korunur.', {
     actionLabel:'↩ Geri al', action:function(){ list.forEach(function(i){ i.archived = null; }); commit(); } });
 }
 
@@ -5059,48 +5246,49 @@ function barParts(){
   if(drive.picker) nodes.push(drivePickerBox());
   return { cls: cls, msg: msg, short: short, nodes: nodes };
 }
+function syncState(){
+  var p = barParts();
+  return { p:p, cls: p.cls.indexOf('err') >= 0 ? 'err' : p.cls.indexOf('warn') >= 0 ? 'warn' : p.cls.indexOf('ok') >= 0 ? 'ok' : '',
+    attn: !!(drive.err || drive.choice || drive.needsLogin || saveError || needsPermission) || (!driveFlag() && !canWrite && !drive.on) };
+}
+/* Düğmelerin tamamı Ayarlar'da; başka sayfalarda yalnızca küçük durum ışığı ve
+   kullanıcının bir şey yapması gerektiğinde tek satırlık uyarı görünür. */
 function updateBar(){
   var lf = document.getElementById('linkForm');
   if(drive.setup && lf && lf.contains(document.activeElement)) return;      /* bağlantı yazılırken kutuyu silme */
-  var bar = document.getElementById('savebar');
-  if(!bar) return;
-  if(isWide()){ clear(bar); renderSideSave(); return; }
-  var p = barParts();
+  var bar = document.getElementById('savebar'), st = syncState();
   clear(bar);
-  bar.appendChild(el('span', { class: p.cls, text: p.msg }));
-  p.nodes.forEach(function(n){ bar.appendChild(n); });
+  bar.appendChild(el('span', { class: st.p.cls, text: st.p.msg }));
+  st.p.nodes.forEach(function(n){ bar.appendChild(n); });
+  renderSideSave(st);
+  var tb = document.getElementById('topSync'); tb.firstChild.className = 'dot ' + st.cls; tb.title = st.p.short; tb.setAttribute('aria-label', 'Kayıt durumu: ' + st.p.short);
+  var sb = clear(document.getElementById('syncBar'));
+  sb.hidden = !(st.attn && tab !== 'settings');
+  if(sb.hidden) return;
+  var q = barParts(), known = driveFlag() || drive.choice;
+  sb.appendChild(el('span', { class:q.cls, text: known || saveError || needsPermission ? q.msg : 'Veriler yalnızca bu cihazda duruyor. Yedeklenmesi ve telefonda görünmesi için Drive\'a bağlanın.' }));
+  if(drive.choice) q.nodes.slice(0, 3).forEach(function(n){ sb.appendChild(n); });
+  else if(!known && needsPermission) sb.appendChild(el('button', { type:'button', class:'small primary', text:'İzin ver', onclick: enablePermission }));
+  else sb.appendChild(el('button', { type:'button', class:'small primary', text: known ? 'Ayarlara git' : 'Bağla', onclick:function(){ if(!known) drive.setup = true; switchTab('settings'); } }));
 }
 
 /* --- geniş ekran yan sütunları ------------------------------------------ */
 var wideMQ = window.matchMedia ? window.matchMedia('(min-width:1500px)') : null;
 function isWide(){ return !!(wideMQ && wideMQ.matches); }
 
-/* Sol sütundaki kayıt kartı: kısa durum + açılır işlemler. Kullanıcının
-   müdahalesi gereken bir durum çıkınca kendiliğinden açılır. */
-var sideSaveOpen = false, sideSaveAttn = false;
-function renderSideSave(){
-  var box = document.getElementById('sideSave');
-  if(!box) return;
-  var p = barParts();
-  var attn = !!(drive.err || drive.choice || drive.needsLogin || drive.setup || drive.qr || drive.picker || saveError || needsPermission);
-  if(attn && !sideSaveAttn) sideSaveOpen = true;
-  sideSaveAttn = attn;
-  var st = p.cls.indexOf('err') >= 0 ? 'err' : p.cls.indexOf('warn') >= 0 ? 'warn' : p.cls.indexOf('ok') >= 0 ? 'ok' : '';
-  clear(box);
-  box.className = 'ssave' + (st ? ' ' + st : '');
-  box.appendChild(el('button', { type:'button', class:'sshead', 'aria-expanded': sideSaveOpen ? 'true' : 'false', title: p.msg,
-    onclick:function(){ sideSaveOpen = !sideSaveOpen; renderSideSave(); } }, [
-    ic('cloud'),
-    el('span', { class:'nm', text: p.short }),
-    el('span', { 'aria-hidden':'true', text: sideSaveOpen ? '▾' : '⋯' })
-  ]));
-  if(sideSaveOpen){
-    box.appendChild(el('div', { class:'ssbody' }, [ el('div', { class:'ssmsg', text: p.msg }) ].concat(p.nodes)));
-  }
+/* yan menü 1000 pikselden, sağdaki takvim sütunu 1500 pikselden itibaren görünür */
+var sideMQ = window.matchMedia ? window.matchMedia('(min-width:1000px)') : null;
+function isSide(){ return !!(sideMQ && sideMQ.matches); }
+function layoutKey(){ return isWide() ? 2 : isSide() ? 1 : 0; }
+function renderSideSave(st){
+  var box = clear(document.getElementById('sideSave'));
+  box.className = 'ssave' + (st.cls ? ' ' + st.cls : '');
+  box.appendChild(el('button', { type:'button', class:'sshead', title: st.p.msg, onclick:function(){ switchTab('settings'); } }, [
+    ic('cloud'), el('span', { class:'nm', text: st.p.short }) ]));
 }
 
-var TAB_ICONS = { tasks:'list', cal:'cal', dash:'chart', alarm:'bell', notebook:'book', archive:'archive' };
-var TAB_NAMES = { tasks:'Tüm işler', cal:'Takvim', dash:'Dashboard', alarm:'Hatırlatıcılar', notebook:'Not Defteri', archive:'Arşiv' };
+var TAB_ICONS = { today:'sun', settings:'gear', tasks:'list', cal:'cal', dash:'chart', alarm:'bell', notebook:'book', archive:'archive' };
+var TAB_NAMES = { today:'Bugün', settings:'Ayarlar', search:'Ara', tasks:'Tüm işler', cal:'Takvim', dash:'Rapor', alarm:'Hatırlatıcılar', notebook:'Not Defteri', archive:'Arşiv' };
 function openItemCount(p){
   var n = 0;
   p.tasks.forEach(function(t){ if(!t.archived) t.items.forEach(function(i){ if(!i.done && !i.archived) n++; }); });
@@ -5110,7 +5298,8 @@ function renderSideNav(){
   var nav = clear(document.getElementById('sideNav'));
   var due = dueAlarms().length, open = 0;
   state.projects.forEach(function(p){ if(!p.archived) open += openItemCount(p); });
-  var counts = { tasks: open, notebook: noteList().length };
+  var tkN = todayKey(), dueN = dueItems().filter(function(x){ return dayDiff(x.due, tkN) <= 0; }).length;
+  var counts = { today: dueN, tasks: open, notebook: noteList().length };
   TABS.forEach(function(k){
     if(k === 'search') return;                         /* arama üstteki kutuda */
     var on = k === tab && !(k === 'tasks' && tasksFilter);
@@ -5205,7 +5394,7 @@ function renderToday(){
   if(over.length) card.appendChild(dueSec('⚠ Geciken', over, 'over'));
   if(today.length) card.appendChild(dueSec('📅 Bugün son gün', today, ''));
   if(!over.length && !today.length) card.appendChild(el('div', { class:'tdok', text:'✓ Geciken ya da bugün biten iş yok.' }));
-  root.appendChild(card);
+  if(tab !== 'today') root.appendChild(card);          /* Bugün sayfasında aynı bilgi ortada */
 
   /* mini takvim: son tarihli ve hatırlatıcılı günler işaretli */
   if(miniY === null){ var n0 = new Date(); miniY = n0.getFullYear(); miniM = n0.getMonth(); }
@@ -5234,7 +5423,10 @@ function renderToday(){
     grid
   ]));
 
-  /* hızlı not → Not Defteri (başlık isteğe bağlı) */
+  root.appendChild(quickNoteCard());
+}
+/* hızlı not → Not Defteri (başlık isteğe bağlı) */
+function quickNoteCard(){
   var ti = el('input', { type:'text', id:'quickNoteTitle', maxlength:'120', autocomplete:'off', placeholder:'Başlık (isteğe bağlı)', 'aria-label':'Hızlı not başlığı' });
   ti.value = quickNoteTitle;
   ti.addEventListener('input', function(){ quickNoteTitle = ti.value; });
@@ -5255,7 +5447,7 @@ function renderToday(){
     if(e.ctrlKey || e.metaKey) saveQuick(); else ta.focus();        /* Enter: not alanına geç */
   });
   ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); saveQuick(); } });
-  root.appendChild(el('div', { class:'tdcard' }, [
+  return el('div', { class:'tdcard' }, [
     el('form', { class:'qnote', onsubmit:function(e){ e.preventDefault(); saveQuick(); } }, [
       el('h4', { style:'margin:0;display:flex;align-items:center;gap:6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)' }, [ ic('note', 's'), tx('Hızlı not') ]),
       ti, ta,
@@ -5264,16 +5456,16 @@ function renderToday(){
         el('span', { class:'hintx', text:'Ctrl+Enter' })
       ])
     ])
-  ]));
+  ]);
 }
 function renderSides(){
-  if(!isWide()) return;
+  if(!isSide()) return;
   /* hızlı not yazılırken yeniden çizim olursa odak ve imleç korunsun */
   var a = document.activeElement;
   var keep = a && (a.id === 'quickNote' || a.id === 'quickNoteTitle') ? [a.id, a.selectionStart, a.selectionEnd] : null;
   var sideVal = a && a.getAttribute && a.getAttribute('data-key') === 'side-proj' ? a.value : null;
   renderSideNav();
-  renderToday();
+  if(isWide()) renderToday(); else if(tab !== 'today') clear(document.getElementById('todayView'));
   if(keep){ var q = document.getElementById(keep[0]); if(q){ q.focus(); q.setSelectionRange(keep[1], keep[2]); } }
   if(sideVal !== null){ var si = document.querySelector('[data-key="side-proj"]'); if(si){ si.value = sideVal; si.focus(); } }
 }
@@ -5327,12 +5519,13 @@ function renderAlarmBar(){
     var kids = [ el('div', { class:'arow' }, [
       ic('bell'),
       el('span', { class:'atext', text:a.text }),
-      el('span', { class:'awhen', text:fmt(a.at) }),
+      el('span', { class:'awhen', title:fmt(a.at), text:fmtWhen(a.at) + (a.repeat ? ' • ' + repeatName(a) : '') }),
       a.ref ? el('button', { type:'button', class:'small', text:'→ İlgili iş', onclick:function(){ gotoRef(a.ref); } }) : null,
       el('button', { type:'button', class:'primary small', text:'✓ Onayla', onclick:function(){ ackAlarm(a.id); } }),
       el('button', { type:'button', class:'small', text:'10 dk', title:'10 dakika ertele', onclick:function(){ snoozeAlarm(a.id, 10); } }),
       el('button', { type:'button', class:'small', text:'1 sa', title:'1 saat ertele', onclick:function(){ snoozeAlarm(a.id, 60); } }),
-      el('button', { type:'button', class:'small', text:'⏱ Ertele…', onclick:function(){
+      el('button', { type:'button', class:'small', text:'Yarın 09:00', title:'Yarın sabaha ertele', onclick:function(){ snoozeTo(a.id, atHour(1, 9)); } }),
+      el('button', { type:'button', class:'small', text:'Başka zaman…', onclick:function(){
         snoozeId = a.id; snoozeVal = defaultAlarmValue(60); snoozeErr = ''; renderAlarmBar();
         var i = document.querySelector('#alarmBar .dtpick'); if(i) i.focus();
       } })
@@ -5374,9 +5567,9 @@ function runAct(){
 }
 function alarmTick(){
   var key = dueAlarms().map(function(a){ return a.id + ':' + a.at; }).join('|');
-  if(key !== lastDueKey){ renderAlarmBar(); renderSides(); }
+  if(key !== lastDueKey){ renderAlarmBar(); renderSides(); renderMobileNav(); if(tab === 'today' && !busyTyping()) render(); }
   runAct(); gcalQueue();
-  if(tab === 'alarm' && key !== lastRenderedAlarmKey && !editKey) renderAlarms();
+  if(tab === 'alarm' && key !== lastRenderedAlarmKey && !busyTyping()) renderAlarms();
 }
 
 /* --- ortak satır bileşenleri -------------------------------------------- */
@@ -5580,7 +5773,7 @@ function alarmForItem(p, t, it){
     addAlarm(txt.value, ts, { pid:p.id, tid:t.id, iid:it.id });
     toast('Hatırlatıcı kuruldu: ' + fmt(ts));
   } }, [
-    el('span', { class:'lbl', text:'⏰ Hatırlat:' }), txt, when,
+    el('span', { class:'lbl', text:'⏰ Hatırlat:' }), txt, when, timeChips(function(ts){ when.value = localInputValue(ts); }),
     el('button', { type:'submit', class:'primary small', text:'Kur' }),
     el('button', { type:'button', class:'small', text:'İptal', onclick: cancelEdit }), err
   ]);
@@ -5701,44 +5894,6 @@ function remindersBlock(p){
   return box;
 }
 
-/* --- ajanda: geciken / bugün / bu hafta --------------------------------- */
-function renderAgenda(){
-  var box = document.getElementById('agendaBox');
-  clear(box);
-  if(isWide()) return;                 /* geniş ekranda bu bilgiler sağdaki "Bugün" panelinde */
-  var list = dueItems();
-  if(!list.length) return;
-  var tk = todayKey();
-  var over = list.filter(function(x){ return dayDiff(x.due, tk) < 0; });
-  var today = list.filter(function(x){ return dayDiff(x.due, tk) === 0; });
-  var week = list.filter(function(x){ var d = dayDiff(x.due, tk); return d > 0 && d <= 7; });
-  var det = el('details', { class:'agenda' + (over.length ? '' : ' clean') });
-  if(over.length || today.length) det.setAttribute('open', '');
-  det.appendChild(el('summary', null, [
-    el('span', { text: over.length ? '⏳ ' + over.length + ' geciken iş' : '📅 Son tarihli işler' }),
-    el('span', { class:'count', text: today.length + ' bugün • ' + week.length + ' bu hafta' })
-  ]));
-  function sec(title, rows, cls){
-    if(!rows.length) return null;
-    var ul = el('ul');
-    rows.forEach(function(x){
-      var d = dueInfo(x.due, false);
-      ul.appendChild(el('li', null, [
-        prioChip(x.it || x.t),
-        el('button', { class:'sitem', style:'flex:1 1 200px;text-align:left;border:0;background:none;padding:4px 0;color:var(--text)',
-          text: x.text, title:'Bulunduğu yere git', onclick:function(){ goTask((x.it || x.t).id); } }),
-        el('span', { class:'due ' + d.cls, text:'📅 ' + d.label }),
-        el('span', { class:'created-tag', text: x.p.title + ' › ' + x.t.title + (x.kind === 'task' ? ' (iş)' : '') })
-      ]));
-    });
-    return el('div', { class:'gsec' }, [ el('h4', { class: cls, text: title }), ul ]);
-  }
-  det.appendChild(sec('Gecikenler', over) || el('span'));
-  det.appendChild(sec('Bugün', today) || el('span'));
-  det.appendChild(sec('Önümüzdeki 7 gün', week) || el('span'));
-  box.appendChild(det);
-}
-
 /* --- İşler sekmesi ------------------------------------------------------- */
 function taskMenu(p, t){
   return menu([
@@ -5846,7 +6001,16 @@ function projStats(p){
   return s;
 }
 /* proje başlığı + özet + ilerleme çubuğu (liste ve pano görünümünde ortak) */
-function projectHead(p){
+/* "Tüm işler" görünümünde projeler başlık olarak listelenir, tıklayınca açılır */
+var openProjs = {};
+try { JSON.parse(lsGet('is-takip-acik') || '[]').forEach(function(id){ openProjs[id] = true; }); } catch(e){}
+function saveOpenProjs(){ lsSet('is-takip-acik', JSON.stringify(Object.keys(openProjs).slice(-200))); }
+function toggleProj(id){ if(openProjs[id]) delete openProjs[id]; else openProjs[id] = true; saveOpenProjs(); render(); }
+function projHasEdit(p){
+  var id = editKey ? editKey.slice(editKey.indexOf(':') + 1) : '';
+  return !!id && (p.id === id || remList(p).some(function(r){ return r.id === id; }) || p.tasks.some(function(t){ return t.id === id || t.items.some(function(i){ return i.id === id; }); }));
+}
+function projectHead(p, fold, isOpen){
   var s = projStats(p), total = s.open + s.done;
   var nTasks = p.tasks.filter(function(t){ return showArchivedTasks || !t.archived; }).length;
   var head;
@@ -5854,10 +6018,12 @@ function projectHead(p){
     head = el('div', { class:'proj-h' }, [ editForm(p.title, 80, function(v){ renameProject(p.id, v); }) ]);
   } else {
     head = el('div', { class:'proj-h' }, [
+      fold ? el('button', { type:'button', class:'tog', 'aria-expanded': isOpen ? 'true' : 'false', 'aria-label': (isOpen ? 'Daralt: ' : 'Genişlet: ') + p.title, onclick:function(){ toggleProj(p.id); } }, [ ic('chev', 's') ]) : null,
       pdot(p),
-      el('h2', { class:'ptitle', text: p.title, title:'Adını düzenlemek için çift tıklayın', ondblclick:function(){ startEdit('p:' + p.id); } }),
+      fold ? el('h2', { class:'ptitle', text: p.title, onclick:function(){ toggleProj(p.id); } })
+        : el('h2', { class:'ptitle', text: p.title, title:'Adını düzenlemek için çift tıklayın', ondblclick:function(){ startEdit('p:' + p.id); } }),
       p.archived ? el('span', { class:'tag', text:'arşiv' }) : null,
-      el('button', { type:'button', class:'btn-s primary', onclick:function(){
+      fold && !isOpen ? null : el('button', { type:'button', class:'btn-s' + (fold ? '' : ' primary'), onclick:function(){
         addOpen['task:' + p.id] = true;
         if(viewMode !== 'list') setView('list');           /* yazma alanı liste görünümünde */
         render('task:' + p.id);
@@ -5877,13 +6043,15 @@ function projectHead(p){
 }
 function projectBlock(p, single){
   var vis = sortBy(p.tasks.filter(function(t){ return showArchivedTasks || !t.archived; }));
-  var nodes = projectHead(p);
+  var fold = !single, isOpen = single || !!openProjs[p.id] || projHasEdit(p) || !!addOpen['task:' + p.id];
+  var nodes = projectHead(p, fold, isOpen);
+  if(!isOpen) return el('div', { class:'proj fold', 'data-sid': p.id }, nodes);
   var info = [ noteBlock(p), (remList(p).length || remOpen[p.id]) ? remindersBlock(p) : null ].filter(Boolean);
   if(info.length) nodes.push(el('div', { class:'pinfo' }, info));
   if(!vis.length) nodes.push(el('div', { class:'empty', style:'margin-top:14px', text:'Bu projede henüz iş yok.' }));
   vis.forEach(function(t){ nodes.push(taskSection(p, t)); });
   nodes.push(ghostAdd('task:' + p.id, 'İş ekle', 'Yeni iş adı… (örn. Saha Devreye Alma)', 100, function(v){ addTask(p.id, v); }, 'task-add'));
-  return el('div', { class:'proj' + (single ? ' single' : ''), 'data-sid': p.id }, nodes);
+  return el('div', { class:'proj' + (single ? ' single' : ' fold open'), 'data-sid': p.id }, nodes);
 }
 
 /* --- pano görünümü: maddeler durumlarına göre sütunlarda; kartın kenarında
@@ -5988,9 +6156,8 @@ function renderBoard(shown){
 
 function renderTasks(){
   var projEl = clear(document.getElementById('projects'));
-  renderAgenda();
   if(tasksFilter && !findProject(tasksFilter)) tasksFilter = '';
-  var wide = isWide();
+  var wide = isSide();
 
   /* araç çubuğu: (dar ekranda proje seçimi) • liste/pano • sıralama • arşiv • diğer */
   var bar = clear(document.getElementById('taskFilterBar'));
@@ -6029,10 +6196,17 @@ function renderTasks(){
     mBtn('🗄 Tamamlanan maddeleri arşivle', archiveDoneItems)
   ]));
   bar.hidden = !state.projects.length;
+  var nVis = state.projects.filter(function(p){ return showArchivedTasks || !p.archived; });
+  if(!tasksFilter && viewMode === 'list' && nVis.length > 1){
+    var allOpen = nVis.every(function(p){ return openProjs[p.id]; });
+    bar.insertBefore(el('button', { type:'button', class:'small', text: allOpen ? 'Tümünü kapat' : 'Tümünü aç', onclick:function(){
+      nVis.forEach(function(p){ if(allOpen) delete openProjs[p.id]; else openProjs[p.id] = true; }); saveOpenProjs(); render();
+    } }), bar.querySelector('.sp'));
+  }
 
   var shown = state.projects.filter(function(p){ return (showArchivedTasks || !p.archived) && (!tasksFilter || p.id === tasksFilter); });
   if(!state.projects.length){
-    projEl.appendChild(el('div', { class:'empty', style:'margin-top:16px', text: wide ? 'Henüz proje yok. Soldaki "Projeler" başlığının yanındaki + ile ilk projenizi ekleyin.' : 'Henüz proje yok. Yukarıdan bir proje ekleyerek başlayın.' }));
+    projEl.appendChild(el('div', { class:'empty', style:'margin-top:16px', text:'Henüz proje yok. "Ekle" düğmesiyle ilk projenizi oluşturun.' }));
     return;
   }
   if(!shown.length){ projEl.appendChild(el('div', { class:'empty', style:'margin-top:16px', text:'Gösterilecek proje yok (arşivde olabilir).' })); return; }
@@ -6041,7 +6215,7 @@ function renderTasks(){
     projEl.appendChild(renderBoard(shown));
     return;
   }
-  shown.forEach(function(p){ projEl.appendChild(projectBlock(p, !!tasksFilter)); });
+  shown.forEach(function(p){ projEl.appendChild(projectBlock(p, !!tasksFilter || shown.length === 1)); });
 }
 /* --- Takvim -------------------------------------------------------------- */
 /* Seçili gün fazla çalışma olarak işaretliyse bilgisini göster (yeni işaretleme
@@ -6420,7 +6594,7 @@ function manualForm(){
   det.appendChild(el('summary', null, [ el('span', { text:'➕ Manuel yapılan iş ekle' }),
     el('span', { class:'count', text:'geçmişe dönük kayıt' }) ]));
   if(!activeProjects().length){
-    det.appendChild(el('div', { class:'empty', text:'Önce "İşler" sekmesinden bir proje ekleyin.' }));
+    det.appendChild(el('div', { class:'empty', text:'Önce bir proje ekleyin.' }));
     return det;
   }
   var form = el('form', { novalidate:'novalidate' });
@@ -6523,36 +6697,19 @@ function renderDashboard(){
       return el('option', { value:p.id, text:p.title + (p.archived ? ' (arşiv)' : '') });
     })));
   sel.value = dashFilter;
-  root.appendChild(el('div', { class:'dashbar' }, [ el('span', { class:'stats', text:'Proje:' }), sel ]));
 
-  var rOn = el('input', { type:'checkbox', id:'rangeOn', 'aria-label':'Tarih aralığı filtresini etkinleştir' });
-  rOn.checked = dashRange.on;
-  rOn.addEventListener('change', function(){ dashRange.on = rOn.checked; render(); });
-  var fromI = el('input', { type:'date', 'aria-label':'Başlangıç tarihi' });
-  var toI = el('input', { type:'date', 'aria-label':'Bitiş tarihi' });
+  var fromI = el('input', { type:'date', 'aria-label':'Başlangıç tarihi' }), toI = el('input', { type:'date', 'aria-label':'Bitiş tarihi' });
   fromI.value = dashRange.from; toI.value = dashRange.to;
-  fromI.disabled = toI.disabled = !dashRange.on;
   fromI.addEventListener('change', function(){ dashRange.from = fromI.value; render(); });
   toI.addEventListener('change', function(){ dashRange.to = toI.value; render(); });
-  function quick(label, fn){
-    var b = el('button', { type:'button', class:'small', text:label, onclick:function(){
-      var r = fn(); dashRange.on = true; dashRange.from = r[0]; dashRange.to = r[1]; render();
-    } });
-    b.disabled = !dashRange.on;
-    return b;
-  }
-  var clearBtn = el('button', { type:'button', class:'small', text:'Temizle',
-    onclick:function(){ dashRange.from = ''; dashRange.to = ''; render(); } });
-  clearBtn.disabled = !dashRange.from && !dashRange.to;
-  root.appendChild(el('div', { class:'dashbar' }, [
-    el('label', { class:'stats', for:'rangeOn', style:'display:flex;align-items:center;gap:6px;cursor:pointer' }, [ rOn, el('span', { text:'Tarih aralığı:' }) ]),
-    fromI, el('span', { class:'stats', text:'–' }), toI,
-    quick('Bu hafta', function(){ var k = mondayKey(Date.now()); return [ k, shiftKey(k, 6) ]; }),
-    quick('Bu ay', function(){ var n = new Date(); return [ dayKey(new Date(n.getFullYear(), n.getMonth(), 1).getTime()), dayKey(new Date(n.getFullYear(), n.getMonth() + 1, 0).getTime()) ]; }),
-    quick('Geçen ay', function(){ var n = new Date(); return [ dayKey(new Date(n.getFullYear(), n.getMonth() - 1, 1).getTime()), dayKey(new Date(n.getFullYear(), n.getMonth(), 0).getTime()) ]; }),
-    quick('Son 30 gün', function(){ var n = new Date(); return [ dayKey(new Date(n.getFullYear(), n.getMonth(), n.getDate() - 29).getTime()), dayKey(n.getTime()) ]; }),
-    clearBtn
-  ]));
+  function mon(d){ var n = new Date(); return dayKey(new Date(n.getFullYear(), n.getMonth() + d[0], d[1]).getTime()); }
+  var rs = el('select', { 'aria-label':'Tarih aralığı', onchange:function(){
+    var v = rs.value, k = mondayKey(Date.now()), r = { week:[ k, shiftKey(k, 6) ], month:[ mon([0, 1]), mon([1, 0]) ], prev:[ mon([-1, 1]), mon([0, 0]) ], d30:[ shiftKey(todayKey(), -29), todayKey() ] }[v];
+    dashRange.k = v; dashRange.on = v !== 'all'; if(r){ dashRange.from = r[0]; dashRange.to = r[1]; } dashCap = 30; render();
+  } }, [ ['all','Tüm zamanlar'], ['week','Bu hafta'], ['month','Bu ay'], ['prev','Geçen ay'], ['d30','Son 30 gün'], ['custom','Tarih aralığı seç…'] ].map(function(o){ return el('option', { value:o[0], text:o[1] }); }));
+  rs.value = dashRange.on ? (dashRange.k || 'custom') : 'all';
+  root.appendChild(el('div', { class:'vh' }, [ el('h1', { text:'Rapor' }) ]));
+  root.appendChild(el('div', { class:'dashbar' }, [ sel, rs ].concat(rs.value === 'custom' ? [ fromI, el('span', { class:'stats', text:'–' }), toI ] : [])));
   var rangeLabel = '';
   if(dashRange.on && !R.active){
     root.appendChild(el('div', { class:'empty', text:'Filtre açık ama tarih seçilmedi; tüm tarihler gösteriliyor.' }));
@@ -6678,7 +6835,7 @@ function renderDashboard(){
   root.appendChild(el('h2', { text:'Tamamlanan işler' }));
   if(rows.length){
     var sorted = rows.slice().sort(function(a, b){ return (b.it.doneAt || 0) - (a.it.doneAt || 0); });
-    var cap = 300, shown = sorted.slice(0, cap);
+    var cap = dashCap, shown = sorted.slice(0, cap);
     var body = el('tbody');
     shown.forEach(function(x){
       var editingDate = editKey === 'd:' + x.it.id;
@@ -6702,7 +6859,7 @@ function renderDashboard(){
       body
     ]) ]));
     if(sorted.length > cap){
-      root.appendChild(el('div', { class:'empty', text:'Tabloda en yeni ' + cap + ' kayıt gösteriliyor (toplam ' + sorted.length + '). Tamamı için CSV\'ye aktarın ya da tarih aralığı seçin.' }));
+      root.appendChild(el('button', { type:'button', class:'small', text:'Daha fazla göster (' + (sorted.length - cap) + ')', onclick:function(){ dashCap += 100; render(); } }));
     }
   } else {
     root.appendChild(el('div', { class:'empty', text: R.active ? 'Seçili aralıkta tamamlanan iş yok.' : 'Henüz tamamlanan iş yok.' }));
@@ -6810,95 +6967,95 @@ function printTimesheet(rows, rangeLabel){
   setTimeout(function(){ window.print(); }, 60);
 }
 /* --- Hatırlatıcı sekmesi ------------------------------------------------- */
+function atHour(days, h){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days, h).getTime(); }
+function inMin(m){ return Math.ceil((Date.now() + m * 60000) / 60000) * 60000; }
+/* sık kullanılan zamanlar; akşam seçeneği saati geçtiyse görünmez */
+function quickTimes(){
+  var mon = (8 - (new Date().getDay() || 7)) || 7;
+  return [ ['10 dk', inMin(10)], ['1 saat', inMin(60)], Date.now() < atHour(0, 18) - 1800000 ? ['Bugün 18:00', atHour(0, 18)] : null,
+    ['Yarın 09:00', atHour(1, 9)], mon > 1 ? ['Pazartesi 09:00', atHour(mon, 9)] : null ].filter(Boolean);
+}
+function timeChips(onPick){
+  return el('div', { class:'qchips' }, quickTimes().map(function(q){ return el('button', { type:'button', text:q[0], onclick:function(){ onPick(q[1]); } }); }));
+}
+function fmtWhen(ts){
+  var d = dayDiff(dayKey(ts), todayKey());
+  return (d === 0 ? 'Bugün' : d === 1 ? 'Yarın' : d === -1 ? 'Dün' : new Date(ts).toLocaleDateString('tr-TR', Math.abs(d) < 300 ? { day:'numeric', month:'short', weekday:'short' } : { day:'numeric', month:'short', year:'numeric' })) + ' ' + fmtTime(ts);
+}
+function snoozeTo(id, ts){
+  var a = alarmList().find(function(x){ return x.id === id; }); if(!a) return;
+  closeNotice(id); if(snoozeId === id) snoozeId = null;
+  postpone(a, ts); commit(); toast('Ertelendi: ' + fmtWhen(ts));
+}
+/* bildirimlerin çalışıp çalışmadığını tek satırda gösterir; ayrıntı Ayarlar'da */
+function notifyStatus(){
+  var perm = notifyOK() ? Notification.permission : 'none', g = !drive.on ? '' : !gcalOn() ? '' : gcal.err ? 'err' : 'ok';
+  return el('div', { class:'nstat', id:'nstat' }, [
+    el('span', null, [ el('i', { class:'dot ' + g }), tx('Uygulama kapalıyken: ' + (g === 'ok' ? 'açık' : g === 'err' ? 'takvime yazılamadı' : !drive.on ? 'Drive bağlantısı gerekli' : 'kapalı')) ]),
+    el('span', null, [ el('i', { class:'dot ' + (perm === 'granted' ? 'ok' : '') }), tx('Bu cihazda: ' + (perm === 'granted' ? 'açık' : perm === 'denied' ? 'tarayıcı engelliyor' : perm === 'none' ? 'desteklenmiyor' : 'izin verilmemiş')) ]),
+    el('button', { type:'button', class:'small', text:'Bildirim ayarları', onclick:function(){ switchTab('settings'); } })
+  ]);
+}
+function alarmRow(a, compact){
+  if(editKey === 'a:' + a.id && !compact){
+    var et = el('input', { type:'text', maxlength:'300', autocomplete:'off', 'data-edit':'1', 'aria-label':'Not' }), ew = dtInput({ 'aria-label':'Zaman' }), er = repeatSel(a.repeat), eerr = el('span', { class:'err' });
+    et.value = a.text; ew.value = localInputValue(a.at);
+    [et, ew].forEach(function(i){ i.addEventListener('keydown', escCancel); });
+    return el('li', { class:'alrow', 'data-sid': a.id }, [ el('form', { class:'aform', onsubmit:function(e){
+      e.preventDefault();
+      var t = et.value.trim(), ts = parseWhen(ew.value);
+      if(!t){ eerr.textContent = 'Bir not yazın.'; return; }
+      if(ts === null){ eerr.textContent = 'Geçerli bir tarih ve saat girin.'; return; }
+      editKey = null; setAlarm(a.id, t, ts, er.value);
+    } }, [ et, ew, er, el('button', { type:'submit', class:'primary small', text:'Kaydet' }), el('button', { type:'button', class:'small', text:'Vazgeç', onclick: cancelEdit }), timeChips(function(ts){ ew.value = localInputValue(ts); }), eerr ]) ]);
+  }
+  var due = a.at <= Date.now(), refTxt = '';
+  if(a.ref){ var loc = a.ref.iid ? locateItem(a.ref.iid) : null, pp = findProject(a.ref.pid); refTxt = loc ? loc.p.title + ' › ' + loc.t.title : (pp ? pp.title : ''); }
+  return el('li', { class:'alrow' + (due ? ' isdue' : ''), 'data-sid': a.id }, [
+    el('span', { class:'when', title: fmt(a.at), text: fmtWhen(a.at) }),
+    el('div', { class:'txt' }, [ el('span', { text: a.text }), refTxt ? el('button', { type:'button', class:'where', title:'Bağlı işe git', text: snip(refTxt, 60), onclick:function(){ gotoRef(a.ref); } }) : null ]),
+    a.repeat ? el('span', { class:'tag', text:'🔁 ' + repeatName(a) }) : null,
+    due ? el('button', { type:'button', class:'small', text:'✓ Onayla', onclick:function(){ ackAlarm(a.id); } }) : null,
+    menu([
+      mBtn('✎ Düzenle', function(){ if(tab !== 'alarm') switchTab('alarm'); startEdit('a:' + a.id); }),
+      a.ref ? mBtn('→ Bağlı işe git', function(){ gotoRef(a.ref); }) : null,
+      mSep()
+    ].concat(quickTimes().slice(due ? 0 : 1).map(function(q){ return mBtn('⏱ ' + (due ? 'Ertele: ' : 'Taşı: ') + q[0], function(){ snoozeTo(a.id, q[1]); }); }), [
+      mSep(), mBtn('🗑 Sil', function(){ deleteAlarm(a.id); }, 'del') ]))
+  ]);
+}
 function renderAlarms(){
   var root = clear(document.getElementById('alarmView'));
   lastRenderedAlarmKey = dueAlarms().map(function(a){ return a.id + ':' + a.at; }).join('|');
-  var text = el('input', { type:'text', maxlength:'300', autocomplete:'off', placeholder:'Neyi hatırlatayım? (örn. Müşteriyi ara)', 'aria-label':'Hatırlatma notu', 'data-key':'alarm' });
+  var text = el('input', { type:'text', maxlength:'300', autocomplete:'off', placeholder:'Neyi hatırlatayım?', 'aria-label':'Hatırlatma notu', 'data-key':'alarm' });
   var when = dtInput({ 'aria-label':'Hatırlatma zamanı' });
   when.value = defaultAlarmValue(60);
   var err = el('span', { class:'err' }), repS = repeatSel('');
 
-  root.appendChild(gcalBox());
-  if(notifyOK()){
-    var perm = Notification.permission, nb;
-    if(perm === 'granted'){
-      nb = [ el('span', { text:'🔔 Bildirimler açık' }), el('span', { class:'nsub', text:'Zamanı gelince, uygulama arka planda açıkken bilgisayar/telefon bildirimi gelir. Uygulama tamamen kapalıyken bildirimi yukarıdaki takvim bağlantısı sağlar.' }) ];
-    } else if(perm === 'denied'){
-      nb = [ el('span', { text:'🔕 Bildirimler engelli' }), el('span', { class:'nsub', text:'Tarayıcı bu siteye bildirimi engellemiş. Adres çubuğundaki 🔒 simgesi → Bildirimler → İzin ver, sonra sayfayı yenileyin.' }) ];
-    } else {
-      nb = [ el('button', { type:'button', class:'primary small', text:'🔔 Bildirimleri aç', onclick:function(){
-        try { var r = Notification.requestPermission(function(){ render(); }); if(r && r.then) r.then(function(){ render(); }); } catch(e){ render(); }
-      } }), el('span', { class:'nsub', text:'Hatırlatma zamanı gelince sistem bildirimi göndermek için izin gerekir.' }) ];
-    }
-    root.appendChild(el('div', { class:'notebar' }, nb));
-  }
+  root.appendChild(el('div', { class:'vh' }, [ el('h1', { text:'Hatırlatıcılar' }) ]));
+  root.appendChild(notifyStatus());
   root.appendChild(el('div', { class:'panel' }, [
-    el('h2', { text:'Yeni hatırlatıcı' }),
     el('form', { class:'aform', onsubmit:function(e){
       e.preventDefault();
       var t = text.value.trim(), ts = parseWhen(when.value);
-      if(!t){ err.textContent = 'Bir not yazın.'; return; }
+      if(!t){ err.textContent = 'Bir not yazın.'; text.focus(); return; }
       if(ts === null){ err.textContent = 'Geçerli bir tarih ve saat girin.'; return; }
       if(ts <= Date.now()){ err.textContent = 'Gelecekte bir zaman girin.'; return; }
-      addAlarm(t, ts, null, repS.value);
-    } }, [ text, when, repS, el('button', { type:'submit', class:'primary', text:'Ekle' }), err ])
+      addAlarm(t, ts, null, repS.value); toast('Hatırlatıcı kuruldu: ' + fmtWhen(ts));
+    } }, [ text, when, repS, el('button', { type:'submit', class:'primary', text:'Ekle' }), timeChips(function(ts){ when.value = localInputValue(ts); }), err ])
   ]));
 
-  var list = alarmList().slice().sort(function(a, b){ return a.at - b.at; });
-  var now = Date.now();
-  var nDue = dueAlarms().length;
-  var panel = el('div', { class:'panel', style:'margin-top:14px' }, [ el('div', { class:'dashbar', style:'margin-bottom:8px' }, [
-    el('h2', { style:'margin:0;flex:1', text:'Hatırlatıcılar (' + list.length + ')' }),
-    nDue > 1 ? el('button', { type:'button', class:'small', text:'✓ Zamanı gelenlerin hepsini onayla (' + nDue + ')', onclick: ackAllDue }) : null
-  ]) ]);
-  if(!list.length){
-    panel.appendChild(el('div', { class:'empty', text:'Henüz hatırlatıcı yok. Zamanı gelince sayfanın en üstünde uyarı çıkar; Onayla derseniz silinir, Ertele derseniz yeni zaman girersiniz. Bir iş maddesinin ⋯ menüsünden de hatırlatıcı kurabilirsiniz.' }));
-  } else {
-    var ul = el('ul');
-    list.forEach(function(a){
-      var due = a.at <= now;
-      if(editKey === 'a:' + a.id){
-        var et = el('input', { type:'text', maxlength:'300', autocomplete:'off', 'data-edit':'1', 'aria-label':'Not' });
-        et.value = a.text;
-        var ew = dtInput({ 'aria-label':'Zaman' });
-        ew.value = localInputValue(a.at);
-        var eerr = el('span', { class:'err' }), er = repeatSel(a.repeat);
-        [et, ew].forEach(function(i){ i.addEventListener('keydown', escCancel); });
-        ul.appendChild(el('li', { 'data-sid': a.id }, [
-          el('form', { class:'aform', style:'flex:1 0 100%', onsubmit:function(e){
-            e.preventDefault();
-            var t = et.value.trim(), ts = parseWhen(ew.value);
-            if(!t){ eerr.textContent = 'Bir not yazın.'; return; }
-            if(ts === null){ eerr.textContent = 'Geçerli bir tarih ve saat girin.'; return; }
-            editKey = null; setAlarm(a.id, t, ts, er.value);
-          } }, [ et, ew, er, el('button', { type:'submit', class:'primary small', text:'Kaydet' }),
-            el('button', { type:'button', class:'small', text:'İptal', onclick: cancelEdit }), eerr ])
-        ]));
-        return;
-      }
-      var refTxt = '';
-      if(a.ref){
-        var loc = a.ref.iid ? locateItem(a.ref.iid) : null;
-        var pp = findProject(a.ref.pid);
-        refTxt = loc ? (loc.p.title + ' › ' + loc.t.title) : (pp ? pp.title : 'bağlı kayıt silinmiş');
-      }
-      ul.appendChild(el('li', { class:'arow-item' + (due ? ' due' : ''), 'data-sid': a.id }, [
-        el('span', { class:'txt rtxt', text:a.text }),
-        a.repeat ? el('span', { class:'tag', text:'🔁 ' + repeatName(a) }) : null,
-        refTxt ? el('span', { class:'linkchip', title:'Bağlı olduğu iş', text:'🔗 ' + snip(refTxt, 40) }) : null,
-        el('span', { class:'created-tag atime', title:'Hatırlatma zamanı', text:(due ? '⏰ Zamanı geldi • ' : '') + fmt(a.at) }),
-        due ? el('button', { class:'small', text:'✓ Onayla', onclick:function(){ ackAlarm(a.id); } }) : null,
-        menu([
-          a.ref ? mBtn('→ Bağlı işe git', function(){ gotoRef(a.ref); }) : null,
-          mBtn('✎ Düzenle', function(){ startEdit('a:' + a.id); }),
-          mBtn('⏱ 1 saat ertele', function(){ snoozeAlarm(a.id, 60); }),
-          mBtn('⏱ Yarına ertele', function(){ snoozeAlarm(a.id, 24 * 60); }),
-          mBtn('🗑 Sil', function(){ deleteAlarm(a.id); }, 'del')
-        ])
-      ]));
-    });
-    panel.appendChild(ul);
-  }
+  var list = alarmList().slice().sort(function(a, b){ return a.at - b.at; }), now = Date.now(), nDue = dueAlarms().length;
+  var panel = el('div', { class:'panel' });
+  if(!list.length) panel.appendChild(el('div', { class:'empty', text:'Kurulu hatırlatıcı yok. Bir maddenin ⋯ menüsünden de o işe bağlı hatırlatıcı kurabilirsiniz.' }));
+  [ ['Zamanı geldi', function(d, a){ return a.at <= now; }], ['Bugün', function(d){ return d <= 0; }], ['Yarın', function(d){ return d === 1; }], ['Önümüzdeki 7 gün', function(d){ return d <= 7; }], ['Daha sonra', function(){ return true; }] ].forEach(function(g, gi){
+    var rest = [], mine = list.filter(function(a){ var y = g[1](dayDiff(dayKey(a.at), todayKey()), a); if(!y) rest.push(a); return y; });
+    list = rest;
+    if(!mine.length) return;
+    panel.appendChild(el('div', { class:'ph', style:'margin:' + (panel.firstChild ? '14px' : '0') + ' 0 0' }, [ el('h3', { class:'gl' + (gi ? '' : ' over'), style:'margin:0 auto 0 0', text: g[0] }),
+      !gi && nDue > 1 ? el('button', { type:'button', class:'small', text:'✓ Hepsini onayla (' + nDue + ')', onclick: ackAllDue }) : null ]));
+    panel.appendChild(el('ul', null, mine.map(function(a){ return alarmRow(a); })));
+  });
   root.appendChild(panel);
 
   /* geçmiş: onaylanan ve maddesi tamamlandığı / silindiği için kapanan hatırlatıcılar */
@@ -6963,49 +7120,37 @@ function copyNote(n){
   navigator.clipboard.writeText(txt).then(function(){ toast('Not panoya kopyalandı.'); },
     function(){ toast('Panoya kopyalanamadı.', { bad:true }); });
 }
+var noteQ = '', nbOpen = false, nbFull = {};
+function noteCard(n){
+  if(editKey === 'nb:' + n.id) return el('div', { class:'nbcard edit', 'data-sid': n.id }, [ noteFields(n.title, n.body, 8, function(t, b){ editKey = null; editNote(n.id, t, b); }, true) ]);
+  var edited = n.updatedAt && n.createdAt && n.updatedAt - n.createdAt > 60000;
+  var long = !nbFull[n.id] && (n.body.length > 420 || n.body.split('\n').length > 9);
+  return el('div', { class:'nbcard', 'data-sid': n.id, title:'Düzenlemek için çift tıklayın',
+    ondblclick:function(e){ if(!(e.target.closest && e.target.closest('.rowmenu,.nbmore'))) startEdit('nb:' + n.id); } }, [
+    el('div', { class:'nbhead' }, [
+      el('h3', { class: n.title ? null : 'untitled', text: n.title || 'Başlıksız not' }),
+      menu([ mBtn('✎ Düzenle', function(){ startEdit('nb:' + n.id); }), mBtn('📋 Panoya kopyala', function(){ copyNote(n); }), mSep(), mBtn('🗑 Sil', function(){ deleteNote(n.id); }, 'del') ])
+    ]),
+    n.body ? el('div', { class:'nbbody' + (long ? ' clamp' : ''), text: n.body }) : null,
+    long ? el('button', { type:'button', class:'nbmore', text:'Devamını göster', onclick:function(){ nbFull[n.id] = true; render(); } }) : null,
+    el('div', { class:'nbmeta', text: edited ? 'Düzenlendi: ' + fmt(n.updatedAt) : (n.createdAt ? fmt(n.createdAt) : '') })
+  ]);
+}
 function renderNotebook(){
   var root = clear(document.getElementById('notebookView'));
-  root.appendChild(el('div', { class:'panel' }, [
-    el('h2', { text:'📓 Yeni not' }),
-    noteFields(noteDraft.title, noteDraft.body, 4, function(t, b){
-      noteDraft = { title:'', body:'' };
-      addNote(t, b);
-    }, false)
-  ]));
-
   var list = noteList().slice().sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); });
-  var panel = el('div', { class:'panel' }, [ el('h2', { text:'Notlar (' + list.length + ')' }) ]);
-  if(!list.length){
-    panel.appendChild(el('div', { class:'empty', text:'Henüz not yok. Buradaki notlar işlerden bağımsızdır; başlık verirseniz 🔍 Ara sekmesinden kolayca bulabilirsiniz.' }));
-  } else {
-    var box = el('div', { class:'nblist' });
-    list.forEach(function(n){
-      if(editKey === 'nb:' + n.id){
-        box.appendChild(el('div', { class:'nbcard', 'data-sid': n.id }, [
-          noteFields(n.title, n.body, 8, function(t, b){ editKey = null; editNote(n.id, t, b); }, true)
-        ]));
-        return;
-      }
-      var edited = n.updatedAt && n.createdAt && n.updatedAt - n.createdAt > 60000;
-      box.appendChild(el('div', { class:'nbcard', 'data-sid': n.id, title:'Düzenlemek için çift tıklayın',
-        ondblclick:function(e){ if(!(e.target.closest && e.target.closest('.rowmenu'))) startEdit('nb:' + n.id); } }, [
-        el('div', { class:'nbhead' }, [
-          el('h3', { class: n.title ? null : 'untitled', text: n.title || 'Başlıksız not' }),
-          menu([
-            mBtn('✎ Düzenle', function(){ startEdit('nb:' + n.id); }),
-            mBtn('📋 Panoya kopyala', function(){ copyNote(n); }),
-            mSep(),
-            mBtn('🗑 Sil', function(){ deleteNote(n.id); }, 'del')
-          ])
-        ]),
-        n.body ? el('div', { class:'nbbody', text: n.body }) : null,
-        el('div', { class:'nbmeta', text: (n.createdAt ? 'Oluşturuldu: ' + fmt(n.createdAt) : '') +
-          (edited ? ' • Düzenlendi: ' + fmt(n.updatedAt) : '') })
-      ]));
-    });
-    panel.appendChild(box);
+  var find = el('input', { type:'search', class:'nbfind', placeholder:'Notlarda ara', 'aria-label':'Notlarda ara', autocomplete:'off' }); find.value = noteQ;
+  root.appendChild(el('div', { class:'vh', style:'align-items:center' }, [ el('h1', { text:'Not Defteri' }), el('span', { class:'stats', text: list.length ? list.length + ' not' : '' }), el('span', { class:'sp' }), list.length > 3 ? find : null ]));
+  if(nbOpen || noteDraft.title || noteDraft.body || !list.length) root.appendChild(el('div', { class:'panel' }, [ noteFields(noteDraft.title, noteDraft.body, 4, function(t, b){ noteDraft = { title:'', body:'' }; nbOpen = false; addNote(t, b); toast('Not eklendi.'); }, false) ]));
+  else root.appendChild(el('button', { type:'button', class:'nbopen', 'data-key':'note-open', text:'Yeni not yaz…', onclick:function(){ nbOpen = true; render('note-new'); } }));
+  var box = el('div', { class:'nblist' });
+  function fill(){
+    var w = searchWords(noteQ), hit = list.filter(function(n){ return !w.length || editKey === 'nb:' + n.id || matches(w, n.title + ' ' + n.body); });
+    clear(box); hit.forEach(function(n){ box.appendChild(noteCard(n)); });
+    if(!hit.length && list.length) box.appendChild(el('div', { class:'empty', text:'"' + noteQ + '" geçen not yok.' }));
   }
-  root.appendChild(panel);
+  find.addEventListener('input', function(){ noteQ = find.value; fill(); });
+  fill(); root.appendChild(box);
 }
 
 /* --- Arşiv ve çöp kutusu ------------------------------------------------- */
@@ -7022,7 +7167,7 @@ function renderArchive(){
 
   root.appendChild(el('div', { class:'panel' }, [
     el('h2', { text:'🗄 Arşiv' }),
-    el('div', { class:'empty', text:'Arşivlenen kayıtlar listelerden gizlenir ama dashboard, takvim ve dışa aktarma hesaplarında kalır. Silinenler ise ' + TRASH_DAYS + ' gün çöp kutusunda bekler.' })
+    el('div', { class:'empty', text:'Arşivlenen kayıtlar listelerden gizlenir ama rapor, takvim ve dışa aktarma hesaplarında kalır. Silinenler ise ' + TRASH_DAYS + ' gün çöp kutusunda bekler.' })
   ]));
 
   function arcPanel(title, rows, render1){
@@ -7314,6 +7459,235 @@ function openSearch(){
   var i = document.getElementById('searchInput'); i.focus(); i.select();
 }
 
+/* --- Bugün sayfası ------------------------------------------------------- */
+/* Sayfa içinde yarım kalmış yazı var mı? (pencere ve bildirimler yeniden çizimden etkilenmez) */
+function busyTyping(){
+  var a = document.activeElement;
+  return !!editKey || !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|search)$/.test(a.type) && a.value && a.closest('.wrap'));
+}
+function placed(li, p, t){
+  var rt = li.querySelector('.rt');
+  if(rt) rt.appendChild(el('button', { type:'button', class:'where', title:'Bulunduğu yere git', text: p.title + ' › ' + t.title, onclick:function(){ goTask(li.getAttribute('data-sid')); } }));
+  return li;
+}
+function dayRow(x){
+  if(x.it) return placed(openRow(x.p, x.t, x.it), x.p, x.t);
+  return el('li', { class:'row', 'data-sid': x.t.id }, [ el('span', { style:'display:grid;place-items:center;color:var(--faint)' }, [ ic('list') ]),
+    el('div', { class:'rt' }, [ el('button', { type:'button', class:'where', style:'font-size:14px;color:var(--text)', text: x.t.title, onclick:function(){ goTask(x.t.id); } }), el('span', { class:'where', text: x.p.title + ' • iş' }) ]),
+    el('div', { class:'chips' }, [ prioChip(x.t), dueChip(x.t, false) ]) ]);
+}
+function weekCard(){
+  var wk = mondayKey(Date.now()), items = weekList(wk), n = items.filter(function(x){ return x.status === 'done'; }).length;
+  return el('div', { class:'panel' }, [
+    el('div', { class:'ph' }, [ el('h2', { text:'Bu haftanın planı' }), el('span', { class:'count', text: items.length ? n + '/' + items.length : '' }),
+      el('button', { type:'button', class:'small', text:'Takvimde aç', onclick:function(){ goDay(todayKey()); var w = document.querySelector('.weekly'); if(w) w.scrollIntoView(); } }) ]),
+    items.length ? el('ul', null, items.map(function(it){
+      var st = it.status || 'planned', sel = el('select', { class:'wsel st-' + st, 'aria-label':'Durum', onchange:function(e){ it.status = e.target.value; commit(); } }, WSTATUS.map(function(o){ return el('option', { value:o[0], text:o[1] }); }));
+      sel.value = st;
+      return el('li', { class:'wkrow' + (st === 'done' ? ' done' : ''), 'data-sid': it.id }, [
+        el('button', { type:'button', class:'ck', title:'Tamamlandı', 'aria-label':'Tamamlandı: ' + snip(it.text, 60), onclick:function(){ it.status = st === 'done' ? 'planned' : 'done'; commit(); } }, [ ic('check') ]),
+        el('span', { class:'wtxt st-' + st, title: it.note || null, text: it.text }), sel ]);
+    })) : el('div', { class:'empty', text:'Bu hafta için plan girilmedi.' }),
+    addForm('Haftalık plana ekle…', 'week-now', 200, function(v){
+      v = str(v).trim(); if(!v) return;
+      weekList(wk, true).push({ id: uid(), text: v, status:'planned', createdAt: Date.now() }); commit('week-now');
+    })
+  ]);
+}
+function renderDay(){
+  var root = clear(document.getElementById('dayView')), tk = todayKey(), seen = {};
+  var di = dueItems();
+  function take(list){ return list.filter(function(x){ var id = (x.it || x.t).id; if(seen[id]) return false; seen[id] = true; return true; }); }
+  var over = take(di.filter(function(x){ return dayDiff(x.due, tk) < 0; }));
+  var today = take(di.filter(function(x){ return dayDiff(x.due, tk) === 0; }));
+  var soon = di.filter(function(x){ var d = dayDiff(x.due, tk); return d > 0 && d <= 7; });
+  var hot = [], doing = [];
+  activeProjects().forEach(function(p){ activeTasks(p).forEach(function(t){ t.items.forEach(function(it){
+    if(it.done || it.archived) return;
+    var x = { p:p, t:t, it:it };
+    if(it.priority) hot.push(x); else if(it.status === 'doing') doing.push(x);
+  }); }); });
+  hot = take(hot.sort(function(a, b){ return b.it.priority - a.it.priority; })); doing = take(doing); soon = take(soon);
+  var done = allDone().filter(function(x){ return x.it.doneAt && dayKey(x.it.doneAt) === tk; }).sort(function(a, b){ return b.it.doneAt - a.it.doneAt; });
+  var mins = done.reduce(function(a, x){ return a + (x.it.minutes || 0); }, 0);
+
+  root.appendChild(el('div', { class:'vh' }, [ el('h1', { text: new Date().toLocaleDateString('tr-TR', { weekday:'long', day:'numeric', month:'long' }) }),
+    el('span', { class:'stats' }, [ tx(today.length ? 'Bugün ' + today.length + ' iş' : 'Bugüne tarihli iş yok'), over.length ? el('b', { text:' • ' + over.length + ' geciken' }) : null ]) ]));
+
+  var work = el('div', { class:'panel' }, [ el('div', { class:'ph' }, [ el('h2', { text:'Yapılacaklar' }), el('span', { class:'count' }), el('button', { type:'button', class:'small', text:'+ Madde', onclick:function(){ openAdd('item'); } }) ]) ]);
+  var any = false;
+  [ ['Geciken', over, 'over'], ['Bugün', today], ['Acil ve önemli', hot], ['Devam eden', doing], ['Önümüzdeki 7 gün', soon] ].forEach(function(g){
+    if(!g[1].length) return;
+    any = true;
+    var key = 'day' + g[0], lim = doneOpen[key] ? g[1].length : 8;
+    work.appendChild(el('h3', { class:'gl' + (g[2] ? ' ' + g[2] : ''), text: g[0] + (g[1].length > 1 ? ' (' + g[1].length + ')' : '') }));
+    work.appendChild(el('ul', { class:'rows' }, g[1].slice(0, lim).map(dayRow)));
+    if(g[1].length > lim) work.appendChild(el('button', { type:'button', class:'small', style:'margin-top:6px', text:'Tümünü göster', onclick:function(){ doneOpen[key] = true; render(); } }));
+  });
+  if(!any){
+    work.appendChild(el('div', { class:'empty', text: state.projects.length ? 'Yaklaşan son tarihli, öncelikli ya da devam eden madde yok. Bir maddenin ⋯ menüsünden son tarih veya öncelik verirseniz burada görünür.' : 'Başlamak için "Ekle" düğmesiyle bir proje oluşturun.' }));
+    if(state.projects.length) work.appendChild(el('button', { type:'button', class:'small', text:'Tüm işlere git', onclick:function(){ switchTab('tasks'); } }));
+  }
+
+  var als = alarmList().slice().sort(function(a, b){ return a.at - b.at; }), rem = el('div', { class:'panel' }, [
+    el('div', { class:'ph' }, [ el('h2', { text:'Hatırlatıcılar' }), el('span', { class:'count', text: als.length ? String(als.length) : '' }), el('button', { type:'button', class:'small', text:'+ Hatırlatıcı', onclick:function(){ openAdd('alarm'); } }) ]),
+    als.length ? el('ul', null, als.slice(0, 5).map(function(a){ return alarmRow(a, true); })) : el('div', { class:'empty', text:'Kurulu hatırlatıcı yok.' }),
+    als.length > 5 ? el('button', { type:'button', class:'small', text:'Tümü (' + als.length + ')', onclick:function(){ switchTab('alarm'); } }) : null ]);
+
+  var left = [ work ], right = [ rem, weekCard() ];
+  if(done.length) left.push(el('div', { class:'panel' }, [ el('div', { class:'ph' }, [ el('h2', { text:'Bugün bitirdiklerim' }), el('span', { class:'count', text: done.length + (mins ? ' • ' + fmtMin(mins) : '') }) ]),
+    el('ul', { class:'rows' }, done.map(function(x){ return placed(doneRow(x.p, x.t, x.it, true), x.p, x.t); })) ]));
+  if(!isWide()) right.push(quickNoteCard());
+  root.appendChild(el('div', { class:'tdgrid' }, [ el('div', null, left), el('div', null, right) ]));
+}
+
+/* --- Ayarlar sayfası ----------------------------------------------------- */
+function renderSettings(){
+  var root = clear(document.getElementById('settingsView')), cur = lsGet('is-takip-theme') || 'auto';
+  root.appendChild(gcalBox());
+  var th = el('select', { 'aria-label':'Görünüm', onchange:function(){ lsSet('is-takip-theme', th.value); applyTheme(); } }, [ ['auto','Otomatik'], ['light','Açık'], ['dark','Koyu'] ].map(function(o){ return el('option', { value:o[0], text:o[1] }); }));
+  th.value = cur;
+  root.appendChild(el('section', { class:'panel' }, [ el('h2', { text:'Diğer' }),
+    setRow('Görünüm', 'Açık, koyu ya da cihaz ayarına göre.', [ th ]),
+    setRow('Arşiv ve çöp kutusu', 'Silinenler 30 gün geri alınabilir.', [ el('button', { type:'button', class:'small', text:'Aç', onclick:function(){ switchTab('archive'); } }) ]),
+    setRow('Kısayollar', 'N: ekle • /: ara • Ctrl+Enter: notu kaydet', null) ]));
+}
+
+/* --- Telefon: üst çubuk, alt menü, menü penceresi ------------------------ */
+function renderMobileNav(){
+  if(isSide()) return;
+  var due = dueAlarms().length, tk = todayKey(), dn = dueItems().filter(function(x){ return dayDiff(x.due, tk) <= 0; }).length;
+  document.getElementById('topTitle').textContent = tab === 'tasks' ? 'İşler' : TAB_NAMES[tab];
+  document.getElementById('bellBadge').textContent = due || '';
+  var nav = clear(document.getElementById('botNav'));
+  [ ['today','Bugün',dn], ['tasks','İşler'], ['cal','Takvim'], ['notebook','Notlar'], ['menu','Menü'] ].forEach(function(x){
+    var on = x[0] === tab || (x[0] === 'menu' && ['alarm','dash','archive','settings'].indexOf(tab) >= 0);
+    nav.appendChild(el('button', { type:'button', class: on ? 'on' : null, 'aria-current': on ? 'page' : null, onclick:function(){
+      if(x[0] === 'menu') return openMenu();
+      if(x[0] === 'tasks') tasksFilter = '';
+      if(tab === x[0]){ editKey = null; render(); window.scrollTo(0, 0); } else switchTab(x[0]);
+    } }, [ ic(x[0] === 'menu' ? 'menu' : TAB_ICONS[x[0]]), tx(x[1]), x[2] ? el('span', { class:'bdg', text:String(x[2]) }) : null ]));
+  });
+}
+function openDlg(title){
+  var d = clear(document.getElementById('dlg'));
+  d.appendChild(el('div', { class:'dh' }, [ el('h2', { id:'dlgTitle', text:title }), el('button', { type:'button', class:'ib', 'aria-label':'Kapat', text:'✕', onclick:function(){ d.close(); } }) ]));
+  return d;
+}
+function openMenu(){
+  var d = openDlg('Menü');
+  d.appendChild(el('div', { class:'mgridnav' }, ['alarm','dash','archive','settings'].map(function(k){ return el('button', { type:'button', onclick:function(){ d.close(); switchTab(k); } }, [ ic(TAB_ICONS[k]), tx(TAB_NAMES[k]) ]); })));
+  if(activeProjects().length){
+    d.appendChild(el('h3', { class:'gl', text:'Projeler' }));
+    d.appendChild(el('div', { class:'snav' }, activeProjects().map(function(p){ var n = openItemCount(p); return el('button', { type:'button', class:'snavbtn', onclick:function(){ d.close(); tasksFilter = p.id; if(tab === 'tasks') render(); else switchTab('tasks'); window.scrollTo(0, 0); } }, [ pdot(p), el('span', { class:'nm', text:p.title }), n ? el('span', { class:'n', text:String(n) }) : null ]); })));
+  }
+  d.showModal();
+}
+
+/* --- Ekle penceresi ------------------------------------------------------ */
+var ADD_KINDS = [ ['item','Madde'], ['alarm','Hatırlatıcı'], ['note','Not'], ['done','Yapılan iş'], ['week','Haftalık plan'], ['project','Proje'] ];
+var lastPick = { pid:'', tid:'' };
+function openAdd(kind){
+  var d = document.getElementById('dlg');
+  kind = kind || { alarm:'alarm', notebook:'note', dash:'done' }[tab] || 'item';
+  if(!activeProjects().length && kind === 'item') kind = 'project';
+  function draw(k){
+    openDlg('Ekle');
+    d.appendChild(el('div', { class:'kinds' }, ADD_KINDS.map(function(a){ return el('button', { type:'button', 'aria-pressed': a[0] === k ? 'true' : 'false', text:a[1], onclick:function(){ draw(a[0]); } }); })));
+    var f = addForms[k](), err = el('span', { class:'err' });
+    d.appendChild(el('form', { class:'df', novalidate:true, onsubmit:function(e){
+      e.preventDefault(); err.textContent = '';
+      var r = f.save(); if(r.err){ err.textContent = r.err; return; }
+      d.close(); commit(); toast(r.msg, r.go ? { actionLabel:'Göster', action:r.go } : null);
+    } }, f.nodes.concat([ err, el('div', { class:'end' }, [ el('button', { type:'button', text:'Vazgeç', onclick:function(){ d.close(); } }), el('button', { type:'submit', class:'primary', text:'Ekle' }) ]) ])));
+    var x = d.querySelector('[data-first]'); if(x) x.focus();
+  }
+  draw(kind);
+  if(!d.open) d.showModal();
+  var x = d.querySelector('[data-first]'); if(x) x.focus();
+}
+function fld(label, node){ return el('div', { class:'mfield' }, [ el('label', { text:label }), node ]); }
+function inpt(ph, max, first){ return el('input', { type:'text', maxlength:String(max), autocomplete:'off', placeholder:ph, 'data-first': first ? '1' : null }); }
+/* proje + iş seçimi; ikisi de buradan yeni oluşturulabilir */
+function placePicker(){
+  var ps = el('select', { 'aria-label':'Proje' }), ts = el('select', { 'aria-label':'İş' }), pn = inpt('Yeni proje adı', 80), tn = inpt('Yeni iş adı', 100), pf = fld('Yeni proje', pn), tf = fld('Yeni iş', tn);
+  activeProjects().forEach(function(p){ ps.appendChild(el('option', { value:p.id, text:p.title })); });
+  ps.appendChild(el('option', { value:'+', text:'+ Yeni proje' }));
+  var ok = function(id){ return activeProjects().some(function(p){ return p.id === id; }); };
+  ps.value = tab === 'tasks' && ok(tasksFilter) ? tasksFilter : ok(lastPick.pid) ? lastPick.pid : (activeProjects()[0] || { id:'+' }).id;
+  function sync(){ pf.hidden = ps.value !== '+'; tf.hidden = ts.value !== '+'; }
+  function fill(){
+    var p = findProject(ps.value), l = p ? activeTasks(p) : []; clear(ts);
+    l.forEach(function(t){ ts.appendChild(el('option', { value:t.id, text:t.title })); });
+    ts.appendChild(el('option', { value:'+', text:'+ Yeni iş' }));
+    ts.value = l.some(function(t){ return t.id === lastPick.tid; }) ? lastPick.tid : l.length ? l[0].id : '+'; sync();
+  }
+  ps.addEventListener('change', fill); ts.addEventListener('change', sync); fill();
+  return { nodes:[ el('div', { class:'pair' }, [ fld('Proje', ps), fld('İş', ts) ]), pf, tf ],
+    check:function(){ return ps.value !== '+' && !findProject(ps.value) ? 'Bu proje artık yok, başka bir proje seçin.' : ps.value === '+' && !pn.value.trim() ? 'Yeni projenin adını yazın.' : ts.value === '+' && !tn.value.trim() ? 'Yeni işin adını yazın.' : ''; },
+    get:function(){
+      var p = findProject(ps.value);
+      if(!p){ p = { id: uid(), title: pn.value.trim(), createdAt: Date.now(), tasks: [], reminders: [], archived: null }; state.projects.push(p); }
+      var t = findTask(p.id, ts.value);
+      if(!t){ t = { id: uid(), title: tn.value.trim(), createdAt: Date.now(), items: [], status:'todo', priority:0, archived:null }; p.tasks.push(t); }
+      lastPick = { pid:p.id, tid:t.id };
+      return { p:p, t:t };
+    } };
+}
+var addForms = {
+  item:function(){
+    var x = inpt('Ne yapılacak?', 200, true), pk = placePicker(), due = el('input', { type:'date' }), pr = el('select', null, [ ['0','Normal'], ['1','Önemli'], ['2','Acil'] ].map(function(o){ return el('option', { value:o[0], text:o[1] }); }));
+    var chips = el('div', { class:'qchips' }, [ ['Bugün',0], ['Yarın',1], ['1 hafta sonra',7], ['Tarihi sil',null] ].map(function(q){ return el('button', { type:'button', text:q[0], onclick:function(){ due.value = q[1] === null ? '' : shiftKey(todayKey(), q[1]); } }); }));
+    return { nodes:[ fld('Madde', x) ].concat(pk.nodes, [ el('div', { class:'pair' }, [ fld('Son tarih (isteğe bağlı)', due), fld('Öncelik', pr) ]), chips ]), save:function(){
+      var v = x.value.trim(), e = v ? pk.check() : 'Maddeyi yazın.'; if(e) return { err:e };
+      var g = pk.get(), it = { id: uid(), text: v, done:false, createdAt: Date.now(), doneAt:null, priority:+pr.value, archived:null };
+      if(isDayKey(due.value)) it.due = due.value;
+      g.t.items.push(it); if(g.t.status === 'todo') g.t.status = 'doing';
+      return { msg:'Eklendi: ' + snip(g.p.title + ' › ' + g.t.title, 60), go:function(){ goTask(it.id); } };
+    } };
+  },
+  done:function(){
+    var x = inpt('Ne yaptınız?', 200, true), pk = placePicker(), when = dtInput({ 'aria-label':'Tamamlanma' }), dur = inpt('örn. 2 saat, 90 dk, 1:30', 40), note = el('textarea', { rows:'2', maxlength:'2000' });
+    when.value = localInputValue(Date.now());
+    return { nodes:[ fld('Yapılan iş', x) ].concat(pk.nodes, [ el('div', { class:'pair' }, [ fld('Tamamlanma', when), fld('Çalışma süresi', dur) ]), fld('Not (isteğe bağlı)', note) ]), save:function(){
+      var v = x.value.trim(), ts = parseWhen(when.value), m = parseDuration(dur.value);
+      var e = !v ? 'Yapılan işi yazın.' : ts === null ? 'Geçerli bir tarih ve saat girin.' : m === null ? 'Süre anlaşılamadı. Örnekler: 4 saat, 90 dk, 1:30.' : pk.check(); if(e) return { err:e };
+      var g = pk.get(), it = { id: uid(), text: v, done:true, createdAt: ts, doneAt: ts, priority:0, archived:null };
+      if(m !== 'empty') it.minutes = m; if(note.value.trim()) it.note = note.value.trim();
+      g.t.items.push(it); if(g.t.status === 'todo') g.t.status = 'doing';
+      return { msg:'Yapılan iş eklendi.', go:function(){ goTask(it.id); } };
+    } };
+  },
+  alarm:function(){
+    var x = inpt('Neyi hatırlatayım?', 300, true), when = dtInput({ 'aria-label':'Zaman' }), r = repeatSel('');
+    when.value = defaultAlarmValue(60);
+    return { nodes:[ fld('Not', x), timeChips(function(ts){ when.value = localInputValue(ts); }), el('div', { class:'pair' }, [ fld('Zaman', when), fld('Tekrar', r) ]) ], save:function(){
+      var v = x.value.trim(), ts = parseWhen(when.value);
+      if(!v) return { err:'Bir not yazın.' }; if(ts === null) return { err:'Geçerli bir tarih ve saat girin.' }; if(ts <= Date.now()) return { err:'Gelecekte bir zaman girin.' };
+      var a = { id: uid(), text: v, at: ts, createdAt: Date.now(), tr: 1 }; setRepeat(a, r.value); alarmList().push(a);
+      return { msg:'Hatırlatıcı kuruldu: ' + fmtWhen(ts) };
+    } };
+  },
+  note:function(){
+    var t = inpt('Başlık (isteğe bağlı)', 120), b = el('textarea', { rows:'6', maxlength:'20000', 'data-first':'1', placeholder:'Notunuz…' });
+    b.addEventListener('keydown', function(e){ if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); b.form.requestSubmit(); } });
+    return { nodes:[ fld('Başlık', t), fld('Not', b) ], save:function(){
+      var body = b.value.replace(/\s+$/, ''), now = Date.now(); if(!t.value.trim() && !body.trim()) return { err:'Bir başlık ya da metin yazın.' };
+      noteList().unshift({ id: uid(), title: t.value.trim(), body: body, createdAt: now, updatedAt: now });
+      return { msg:'Not eklendi.', go:function(){ switchTab('notebook'); } };
+    } };
+  },
+  week:function(){
+    var x = inpt('Bu hafta ne yapılacak?', 200, true), c = mondayKey(Date.now()), w = el('select', null, [ el('option', { value:c, text:'Bu hafta' }), el('option', { value:shiftKey(c, 7), text:'Gelecek hafta' }) ]);
+    return { nodes:[ fld('İş', x), fld('Hafta', w) ], save:function(){ var v = x.value.trim(); if(!v) return { err:'İşi yazın.' }; weekList(w.value, true).push({ id: uid(), text: v, status:'planned', createdAt: Date.now() }); return { msg:'Haftalık plana eklendi.' }; } };
+  },
+  project:function(){
+    var x = inpt('örn. Web Sitesi Yenileme', 80, true);
+    return { nodes:[ fld('Proje adı', x) ], save:function(){ var v = x.value.trim(); if(!v) return { err:'Proje adını yazın.' };
+      var p = { id: uid(), title: v, createdAt: Date.now(), tasks: [], reminders: [], archived: null }; state.projects.push(p); tasksFilter = p.id; addOpen['task:' + p.id] = true; prevTab = tab; tab = 'tasks'; editKey = null; return { msg:'Proje eklendi.' }; } };
+  }
+};
+
 /* --- genel çatı ---------------------------------------------------------- */
 function updateStats(){
   var open = 0, done = 0;
@@ -7324,11 +7698,11 @@ function updateStats(){
   var over = dueItems().filter(function(x){ return dayDiff(x.due, todayKey()) < 0; }).length;
   document.getElementById('stats').textContent = open + ' açık • ' + done + ' tamamlandı' + (over ? ' • ' + over + ' geciken' : '');
 }
-var TABS = ['tasks','cal','dash','alarm','notebook','archive','search'];
+var TABS = ['today','tasks','cal','alarm','notebook','dash','archive','settings','search'];
 function switchTab(t){
   if(t === tab) return;
   prevTab = tab; tab = t; editKey = null;
-  render();
+  render(); window.scrollTo(0, 0);
   if(t === 'search'){ var si = document.getElementById('searchInput'); si.focus(); si.select(); }
 }
 function render(focusKey){
@@ -7339,13 +7713,19 @@ function render(focusKey){
     try { console.error(e); } catch(e2){}
   }
 }
+var lastDrawn = '';
 function renderInner(focusKey){
+  var keepY = lastDrawn === tab ? window.scrollY : null;
   updateStats();
   TABS.forEach(function(k){ document.getElementById('tab-' + k).hidden = (k !== tab); });
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){
     b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false');
   });
-  if(tab === 'tasks') renderTasks();
+  /* gizli sekmelerde eski içerik kalmasın (arama ve gezinme görünen kaydı bulsun) */
+  [ ['today','dayView'], ['tasks','projects'], ['cal','calView'], ['dash','dashView'], ['alarm','alarmView'], ['notebook','notebookView'], ['archive','archiveView'], ['settings','settingsView'], ['search','searchView'] ].forEach(function(v){ if(v[0] !== tab) clear(document.getElementById(v[1])); });
+  if(tab === 'today') renderDay();
+  else if(tab === 'settings') renderSettings();
+  else if(tab === 'tasks') renderTasks();
   else if(tab === 'cal') renderCalendar();
   else if(tab === 'dash') renderDashboard();
   else if(tab === 'alarm') renderAlarms();
@@ -7355,6 +7735,10 @@ function renderInner(focusKey){
   renderAlarmBar();
   renderNotice();
   renderSides();
+  renderMobileNav();
+  updateBar();
+  if(keepY !== null && window.scrollY !== keepY) window.scrollTo(0, keepY);       /* yeniden çizim sayfayı kaydırmasın */
+  lastDrawn = tab;
 
   var target = null;
   if(editKey){
@@ -7366,7 +7750,7 @@ function renderInner(focusKey){
   } else if(focusKey){
     target = document.querySelector('[data-key="' + focusKey + '"]');
   }
-  if(target) target.focus();
+  if(target) target.focus({ preventScroll: keepY !== null && !focusKey && !editKey });
 }
 /* ----------------------------------------------------------------- 6. AÇILIŞ */
 
@@ -7392,9 +7776,9 @@ function applyTheme(){
 /* pencere genişliği eşiği geçince düzeni yeniden kur */
 if(wideMQ){
   /* "change" olayı bazı ortamlarda gelmiyor; resize ile de yakalanır, iki kez çizilmez */
-  var lastWide = isWide();
-  var onWide = function(){ if(isWide() === lastWide) return; lastWide = isWide(); render(); updateBar(); };
-  if(wideMQ.addEventListener) wideMQ.addEventListener('change', onWide);
+  var lastWide = layoutKey();
+  var onWide = function(){ if(layoutKey() === lastWide) return; lastWide = layoutKey(); render(); };
+  if(wideMQ.addEventListener){ wideMQ.addEventListener('change', onWide); sideMQ.addEventListener('change', onWide); }
   else if(wideMQ.addListener) wideMQ.addListener(onWide);
   window.addEventListener('resize', onWide);
 }
@@ -7423,6 +7807,11 @@ document.getElementById('projectForm').addEventListener('submit', function(e){
 });
 /* sol menü: arama kutusu ve yeni proje */
 document.getElementById('sideSearch').addEventListener('click', function(){ openSearch(); });
+['sideAdd', 'fab'].forEach(function(id){ document.getElementById(id).addEventListener('click', function(){ openAdd(); }); });
+document.getElementById('topSearch').addEventListener('click', function(){ openSearch(); });
+document.getElementById('topBell').addEventListener('click', function(){ switchTab('alarm'); });
+document.getElementById('topSync').addEventListener('click', function(){ switchTab('settings'); });
+document.getElementById('dlg').addEventListener('click', function(e){ if(e.target === this) this.close(); });
 document.getElementById('sideAddProj').addEventListener('click', function(){
   sideProjAdd = !sideProjAdd; renderSideProjects();
   var i = document.querySelector('[data-key="side-proj"]'); if(i) i.focus();
@@ -7434,10 +7823,12 @@ document.getElementById('searchInput').addEventListener('keydown', function(e){
   if(e.key !== 'Escape') return;
   e.preventDefault();
   if(searchQ){ searchQ = ''; renderSearch(); }
-  else switchTab(prevTab && prevTab !== 'search' ? prevTab : 'tasks');
+  else switchTab(prevTab && prevTab !== 'search' ? prevTab : 'today');
 });
 document.addEventListener('keydown', function(e){
   var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+  if(document.getElementById('dlg').open) return;
+  if((e.key === 'n' || e.key === 'N') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); openAdd(); return; }
   if((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)){ e.preventDefault(); openSearch(); return; }
   if(e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); openSearch(); return; }
   /* takvimde ok tuşlarıyla gezinme */
