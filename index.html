@@ -5153,15 +5153,15 @@ function driveBarParts(){
   return { cls: cls, msg: msg, btns: btns };
 }
 function driveSetupBox(){
-  var a = el('input', { type:'text', autocomplete:'off', placeholder:'https://script.google.com/macros/s/…/exec', 'aria-label':'Betik adresi veya özel bağlantı' });
-  var k = el('input', { type:'text', autocomplete:'off', spellcheck:'false', placeholder:'64 karakterlik anahtar', 'aria-label':'Anahtar' });
+  var a = el('input', { type:'text', autocomplete:'off', placeholder:'Kopyaladığınız bağlantı', 'aria-label':'Betik adresi veya özel bağlantı' });
+  var k = el('input', { type:'text', autocomplete:'off', spellcheck:'false', placeholder:'Anahtar (bağlantı yapıştırdıysanız boş bırakın)', 'aria-label':'Anahtar' });
   var err = el('span', { class:'err' });
   return el('form', { class:'editform', id:'linkForm', style:'flex:1 0 100%', onsubmit:function(e){
     e.preventDefault(); err.textContent = '';
     try { lsSet('is-takip-betik', parseLink(a.value, k.value)); } catch(x){ err.textContent = errMsg(x); return; }
     drive.setup = false; drive.needsLogin = false; drive.folderId = null; driveConnect();
   } }, [
-    el('span', { class:'stats', style:'flex:1 0 100%', text:'Google betiğinizin adresini ve anahtarını girin (özel bağlantınız varsa yalnızca onu ilk kutuya yapıştırın).' }),
+    el('span', { class:'stats', style:'flex:1 0 100%', text:'Bağlı olan cihazınızda Ayarlar › "Başka cihaz ekle" › "Bağlantıyı kopyala" deyin ve buradaki ilk kutuya yapıştırın; ikinci kutu boş kalır. (Ya da betik adresini ve anahtarı ayrı ayrı girin.)' }),
     a, k,
     el('button', { type:'submit', class:'primary small', text:'Bağlan' }),
     el('button', { type:'button', class:'small', text:'Kapat', onclick:function(){ drive.setup = false; updateBar(); } }), err
@@ -5174,7 +5174,7 @@ function driveShareBox(){
   g.fillStyle = '#fff'; g.fillRect(0, 0, z, z); g.fillStyle = '#000';
   for(var y = 0; y < n; y++) for(var x = 0; x < n; x++) if(q.isDark(y, x)) g.fillRect((x + 4) * 5, (y + 4) * 5, 5, 5);
   return el('div', { id:'qrBox', style:'flex:1 0 100%;display:flex;flex-wrap:wrap;gap:14px;align-items:center' }, [ c, el('div', { style:'flex:1 1 200px' }, [
-    el('div', { class:'stats', style:'margin-bottom:8px', text:'Telefonunuzun kamerasıyla okutun; sayfa bağlı açılır. Bu kod verilerinizin anahtarıdır, ekran görüntüsünü kimseyle paylaşmayın.' }),
+    el('div', { class:'stats', style:'margin-bottom:8px', text:'Telefonunuzun kamerasıyla okutun; sayfa bağlı açılır. Bilgisayarda ya da ana ekrana eklenmiş uygulamada: bağlantıyı kopyalayın, o cihazda Ayarlar › Bağla kutusuna yapıştırın. Bu kod verilerinizin anahtarıdır, ekran görüntüsünü kimseyle paylaşmayın.' }),
     el('button', { type:'button', class:'small', text:'Bağlantıyı kopyala', onclick:function(){ navigator.clipboard.writeText(url).then(function(){ toast('Kopyalandı.'); }, function(){ toast('Kopyalanamadı, karekodu kullanın.', { bad:true }); }); } }),
     el('button', { type:'button', class:'small', style:'margin-left:6px', text:'Kapat', onclick:function(){ drive.qr = false; updateBar(); } }) ]) ]);
 }
@@ -7881,10 +7881,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.act){ pendingAct = { act:e.data.act, id:e.data.id }; runAct(); } });
 }
 (function(){
-  var l = /^#baglan=([\w-]{20,}\.[0-9a-f]{64})$/.exec(location.hash), h = /^#act=(ack|snooze)&id=(\w+)$/.exec(location.hash);
+  var l = /^#baglan=([\w-]{20,}\.[0-9a-f]{64})/.exec(location.hash), h = /^#act=(ack|snooze)&id=(\w+)$/.exec(location.hash);
   if(l) lsSet('is-takip-betik', l[1]);
   if(h) pendingAct = { act:h[1], id:h[2] };
   if(l || h){ try { history.replaceState(null, '', location.pathname); } catch(e){} }
+  /* uygulama zaten açıkken bağlantı adresi açılırsa tarayıcı sayfayı yenilemez; burada yenile */
+  window.addEventListener('hashchange', function(){ if(/^#baglan=[\w-]{20,}\.[0-9a-f]{64}/.test(location.hash)) location.reload(); });
 })();
 
 /* başlangıç durumu */
